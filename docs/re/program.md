@@ -23,6 +23,16 @@ The same `_` / `＿` break codes as `text.dat`. The rest of the Japanese (`生�
 debug logging. UTF-8 and UTF-16 scans found no other sentences. No `text.dat`, `seekmap` or member names appear in the
 program, so it reaches archive members by index or through the table it loads.
 
+## Screens and magazine data (verified in the emulator by `tools/debug/warp.py`)
+
+The program loads at `0x08804000`. `setState(obj, state, deferred)` at `0x44db4` takes every screen change; the calls'
+`caller:state` pairs identify screens (the proofs in `tools/debug/scenes.tsv`).
+
+Issues are read from `ms0:/PSP/GAME/<id>/map.edat` and `dlresource.edat` (NPDRM), ids like `NPJH00027`. Each feature
+tests the word that `0x5325c`'s object starts with; replacing the `lw` after those calls with `li v0, 1` (`GATES` in
+`warp.py`) opens Bind Breaker's title, help and exit/save screens without any data. Its START then fails to load the
+issue and the game crashes; the clock shows the load-failed message; movies and themes keep their own check.
+
 ## Loaders (verified by disassembly unless noted)
 
 - `0x3bbc0` (vaddr) loads `utf16.txt`: every line goes into its own dynamic string in a vector, so lines have no fixed

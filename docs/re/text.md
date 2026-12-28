@@ -21,6 +21,10 @@ lone `　`). Recompressing the member with `gpda.zip_` boots and reads correctly
 **Drawing**: system font through `libfont.prx` (no font file on the disc). ASCII renders, proportionally, centred on
 the save prompt (verified). There is no font or width table to patch for Latin text.
 
+**In RAM** (verified by swapping entries): `utf16.txt` is a vector of 0x20-byte string entries, one per line, starting
+`{u32 length, u32 pointer}` after a flags word. A dialog or menu description keeps the text it opened with, so
+`warp.py view` swaps the entry before the box opens. The main menu's button guide is built once with the menu.
+
 **Open (phase 5): long lines crash.** Replacing line 63 with one of about 75 ASCII characters before its first `＿`
 (longer than any original line) made the game read bad pointers and loop (`0x08826890`, the record walker at vaddr
 `0x226c0`, see `program.md`). A short ASCII line works. The limit (characters per line, glyphs per box, or pixels) is

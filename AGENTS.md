@@ -6,7 +6,7 @@ Skill: translate-retro-game; `python tools/skill.py` prints its folder. Read its
 - Build:    `python -X utf8 build.py`        -> build/digital_nanoha_en.iso (checks the dump against `rom.sha1` first)
 - Check:    `python -X utf8 tools/check.py`  (tests + lint; the pre-commit hook runs this; once per clone: `git config core.hooksPath tools/hooks`)
 - Smoke:    `python -X utf8 tools/skill.py emu.py build/digital_nanoha_en.iso --out work/qa/smoke --route tools/routes/boot.txt --smoke` (cold boot -> main menu)
-- Warp:     no debug tool yet (phase 2). PSP has no Lua: a Python script over `psp.py`, or a route in `tools/routes/`
+- Warp:     `python -X utf8 tools/debug/warp.py regen` (every scene of `tools/debug/scenes.tsv` from a cold boot -> `work/states/<name>.ppst` + .png); `... warp.py view 75,82 --box dialog|menu` shows `text.dat` lines in the game's box
 - Unpack:   `python -X utf8 tools/gpda.py x work/disc/PSP_GAME/USRDIR/first.dat work/disc/PSP_GAME/USRDIR/resource.dat --out work/unpacked` (after `python -X utf8 tools/iso9660.py x rom/<dump> work/disc`)
 - Release:  `python -X utf8 tools/release.py --version X.Y` (from phase 9; patch + verify; never publish without the user)
 

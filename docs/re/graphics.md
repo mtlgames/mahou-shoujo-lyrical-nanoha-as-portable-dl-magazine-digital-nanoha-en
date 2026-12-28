@@ -1,8 +1,10 @@
 # Text drawn as graphics
 
 Surveyed statically (verified by looking at every image): all 96 unique GIMs (`gim.py scan work/unpacked`, ids below),
-the XMB and save pictures, and `staff.pmf` (one frame every 4 s). Not yet matched to screens in the emulator: that needs
-the phase-2 debug tool. The only GIM magic in `EBOOT.BIN` is the reader's constant, so no art hides in the program.
+the XMB and save pictures, and `staff.pmf` (one frame every 4 s). Seen in the emulator (debug-tool scenes): the title,
+main menu, staff roll, Bind Breaker title and both help pages (116_0, 117_0). The clock's images and `char_name` are not
+reachable without downloaded issues. The only GIM magic in `EBOOT.BIN` is the reader's constant, so no art hides in the
+program.
 
 ## To redraw
 

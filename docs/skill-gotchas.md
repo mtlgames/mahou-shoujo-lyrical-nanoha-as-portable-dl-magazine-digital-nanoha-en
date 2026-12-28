@@ -4,3 +4,8 @@
 - emulator-qa.md: a PPSSPP headless run whose game loops on bad reads writes hundreds of MB to `ppsspp.log` in `--out`
   and only ends at `--timeout`; delete the log afterwards.
 - emulator-qa.md: with every emulator slot taken by other jobs, one short run can wait many minutes before it starts.
+- emulator-qa.md §Debug tool: `scene_states.py` refuses PSP. A project script over `psp.Run` works: override `wait_stop`
+  to read registers at an exec breakpoint on the screen-state setter, so each scene is proven without a RAM address.
+- platform-psp.md: PPSSPPHeadless sends no WebSocket `log` event for a `log: true`, `enabled: false` breakpoint; use a
+  stopping one.
+- emulator-qa.md: `gpda.walk` paths can end in NULs, which `print` hides: match member names with `in`, not `endswith`.

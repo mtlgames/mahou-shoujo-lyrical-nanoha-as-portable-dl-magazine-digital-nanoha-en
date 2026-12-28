@@ -1,0 +1,20 @@
+# name	gates	proof	route
+# Screens past a START in Bind Breaker, the clock and the movie/theme lists need downloaded issues (docs/re/program.md).
+save_prompt	0	6603c:9,3ed14:2	600 -
+title	0	37efc:4	@title;100 -
+menu_clock	0	38360:f	@boot
+menu_block	0	38698:f	@boot;6 down;60 -
+menu_movie	0	38698:f	@boot;6 down;40 -;6 down;60 -
+menu_theme	0	38698:f	@boot;6 down;40 -;6 down;40 -;6 down;60 -
+menu_staff	0	38698:f	@boot;6 down;40 -;6 down;40 -;6 down;40 -;6 down;60 -
+need_data_clock	0	6df54:24,3ed14:2	@boot;6 circle;200 -
+need_data_movie	0	68610:1d,3ed14:2	@boot;6 down;40 -;6 down;40 -;6 circle;200 -
+need_data_theme	0	6209c:20,3ed14:2	@boot;6 down;40 -;6 down;40 -;6 down;40 -;6 circle;200 -
+load_failed	1	6df34:20,3ed14:2	@boot;6 circle;200 -
+staff_roll	0	38d28:21	@boot;6 down;40 -;6 down;40 -;6 down;40 -;6 down;40 -;6 circle;600 -
+block_vertical	0	52cc8:2,3ed14:2	@boot;6 down;40 -;6 circle;200 -
+block_title	1	55d20:6	@boot;6 down;40 -;6 circle;120 -;6 circle;150 -
+block_help1	1	56004:b	@boot;6 down;40 -;6 circle;120 -;6 circle;150 -;6 left;60 -;6 circle;150 -
+block_help2	1	56144:e	@boot;6 down;40 -;6 circle;120 -;6 circle;150 -;6 left;60 -;6 circle;150 -;6 circle;150 -
+block_save	1	65c08:1f,3ed14:2	@boot;6 down;40 -;6 circle;120 -;6 circle;150 -;6 right;60 -;6 circle;150 -
+block_new_save	1	6603c:9,3ed14:2	@boot;6 down;40 -;6 circle;120 -;6 circle;150 -;6 right;60 -;6 circle;150 -;6 circle;500 -
