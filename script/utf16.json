@@ -4,10 +4,10 @@
   "offset": 0,
   "line": 0,
   "jp": "０",
-  "en": "",
+  "en": "0",
   "max": null,
   "box": "numeric",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -15,10 +15,10 @@
   "offset": 6,
   "line": 1,
   "jp": "１",
-  "en": "",
+  "en": "1",
   "max": null,
   "box": "numeric",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -26,10 +26,10 @@
   "offset": 12,
   "line": 2,
   "jp": "２",
-  "en": "",
+  "en": "2",
   "max": null,
   "box": "numeric",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -37,10 +37,10 @@
   "offset": 18,
   "line": 3,
   "jp": "３",
-  "en": "",
+  "en": "3",
   "max": null,
   "box": "numeric",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -48,10 +48,10 @@
   "offset": 24,
   "line": 4,
   "jp": "４",
-  "en": "",
+  "en": "4",
   "max": null,
   "box": "numeric",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -59,10 +59,10 @@
   "offset": 30,
   "line": 5,
   "jp": "５",
-  "en": "",
+  "en": "5",
   "max": null,
   "box": "numeric",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -70,10 +70,10 @@
   "offset": 36,
   "line": 6,
   "jp": "６",
-  "en": "",
+  "en": "6",
   "max": null,
   "box": "numeric",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -81,10 +81,10 @@
   "offset": 42,
   "line": 7,
   "jp": "７",
-  "en": "",
+  "en": "7",
   "max": null,
   "box": "numeric",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -92,10 +92,10 @@
   "offset": 48,
   "line": 8,
   "jp": "８",
-  "en": "",
+  "en": "8",
   "max": null,
   "box": "numeric",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -103,10 +103,10 @@
   "offset": 54,
   "line": 9,
   "jp": "９",
-  "en": "",
+  "en": "9",
   "max": null,
   "box": "numeric",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -114,10 +114,10 @@
   "offset": 60,
   "line": 10,
   "jp": ".",
-  "en": "",
+  "en": ".",
   "max": null,
   "box": "numeric",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -125,10 +125,10 @@
   "offset": 66,
   "line": 11,
   "jp": "%",
-  "en": "",
+  "en": "%",
   "max": null,
   "box": "numeric",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -136,10 +136,10 @@
   "offset": 72,
   "line": 12,
   "jp": "秒",
-  "en": "",
+  "en": "s",
   "max": null,
   "box": "numeric",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -147,10 +147,10 @@
   "offset": 78,
   "line": 13,
   "jp": ":",
-  "en": "",
+  "en": ":",
   "max": null,
   "box": "numeric",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -158,10 +158,10 @@
   "offset": 84,
   "line": 14,
   "jp": "/",
-  "en": "",
+  "en": "/",
   "max": null,
   "box": "numeric",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -169,10 +169,10 @@
   "offset": 90,
   "line": 15,
   "jp": "スリープモードに移行しました。[p]処理を中断します。",
-  "en": "",
+  "en": "The system entered sleep mode.[p]The operation was canceled.",
   "max": null,
   "box": "dialog",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -180,10 +180,10 @@
   "offset": 144,
   "line": 16,
   "jp": "ボタンを押してください",
-  "en": "",
+  "en": "Press the button",
   "max": null,
   "box": "dialog",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -191,10 +191,10 @@
   "offset": 170,
   "line": 17,
   "jp": "はい[p]いいえ",
-  "en": "",
+  "en": "Yes[p]No",
   "max": null,
   "box": "choice",
-  "status": "todo",
+  "status": "done",
   "notes": "[p] separates choices."
  },
  {
@@ -202,10 +202,10 @@
   "offset": 186,
   "line": 18,
   "jp": "はい[p]いいえ[p]戻る",
-  "en": "",
+  "en": "Yes[p]No[p]Back",
   "max": null,
   "box": "choice",
-  "status": "todo",
+  "status": "done",
   "notes": "[p] separates choices."
  },
  {
@@ -213,10 +213,10 @@
   "offset": 208,
   "line": 19,
   "jp": "Push START button",
-  "en": "",
+  "en": "Push START button",
   "max": null,
   "box": "title",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -224,10 +224,10 @@
   "offset": 246,
   "line": 20,
   "jp": "©なのはA's PROJECT ©2010 NBGI",
-  "en": "",
+  "en": "©NANOHA A's PROJECT ©2010 NBGI",
   "max": null,
   "box": "title",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -235,10 +235,10 @@
   "offset": 302,
   "line": 21,
   "jp": "メニュー選択",
-  "en": "",
+  "en": "Menu Select",
   "max": null,
   "box": "guide",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -246,10 +246,10 @@
   "offset": 318,
   "line": 22,
   "jp": "前の項目",
-  "en": "",
+  "en": "Previous",
   "max": null,
   "box": "guide",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -257,10 +257,10 @@
   "offset": 330,
   "line": 23,
   "jp": "次の項目",
-  "en": "",
+  "en": "Next",
   "max": null,
   "box": "guide",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -268,10 +268,10 @@
   "offset": 342,
   "line": 24,
   "jp": "戻る",
-  "en": "",
+  "en": "Back",
   "max": null,
   "box": "guide",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -279,10 +279,10 @@
   "offset": 350,
   "line": 25,
   "jp": "決定する",
-  "en": "",
+  "en": "Select",
   "max": null,
   "box": "guide",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -290,10 +290,10 @@
   "offset": 362,
   "line": 26,
   "jp": "『なのヴィネ』",
-  "en": "",
+  "en": "Nanoha Vinette",
   "max": null,
   "box": "menu",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -301,10 +301,10 @@
   "offset": 380,
   "line": 27,
   "jp": "『バインドブレイカー』",
-  "en": "",
+  "en": "Bind Breaker",
   "max": null,
   "box": "menu",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -312,10 +312,10 @@
   "offset": 406,
   "line": 28,
   "jp": "『デジなの動画』",
-  "en": "",
+  "en": "Digi-Nano Movies",
   "max": null,
   "box": "menu",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -323,10 +323,10 @@
   "offset": 426,
   "line": 29,
   "jp": "『リリカル☆テーマ』",
-  "en": "",
+  "en": "Lyrical☆Themes",
   "max": null,
   "box": "menu",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -334,10 +334,10 @@
   "offset": 450,
   "line": 30,
   "jp": "『スタッフロール』",
-  "en": "",
+  "en": "Staff Roll",
   "max": null,
   "box": "menu",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -345,10 +345,10 @@
   "offset": 472,
   "line": 31,
   "jp": "デジタルフィギュアクロック",
-  "en": "",
+  "en": "Digital Figure Clock",
   "max": null,
   "box": "subtitle",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -356,10 +356,10 @@
   "offset": 502,
   "line": 32,
   "jp": "着せ替えブロック崩し",
-  "en": "",
+  "en": "Dress-Up Brick Breaker",
   "max": null,
   "box": "subtitle",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -367,10 +367,10 @@
   "offset": 526,
   "line": 33,
   "jp": "特典映像",
-  "en": "",
+  "en": "Bonus Footage",
   "max": null,
   "box": "subtitle",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -378,10 +378,10 @@
   "offset": 538,
   "line": 34,
   "jp": "カスタムテーマ",
-  "en": "",
+  "en": "Custom Themes",
   "max": null,
   "box": "subtitle",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -400,10 +400,10 @@
   "offset": 562,
   "line": 36,
   "jp": "デフォルメキャラになったなのは達[p]の気ままな活躍を眺めよう！[p]時報やアラーム機能のほか特別な日[p]にはメッセージも。[p]毎号増えるキャラクター同士の[p]コミュニケーションも楽しめます。",
-  "en": "",
+  "en": "Watch chibi Nanoha and[p]friends go about their[p]carefree days! They tell the[p]time, sound your alarm and[p]even have messages for[p]special days. Each issue[p]adds characters, so enjoy[p]watching them chat with[p]each other, too.",
   "max": null,
   "box": "description",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -411,10 +411,10 @@
   "offset": 744,
   "line": 37,
   "jp": "バインドに囚われたなのは達を[p]救え！？[p]コスチュームチェンジが楽しめる[p]ブロック崩しゲーム。[p]毎号新たなキャラクターステージ[p]が追加されます。",
-  "en": "",
+  "en": "Save Nanoha and friends[p]from their binds!?[p]Enjoy costume changes[p]in this brick breaker![p]Each issue adds a new[p]character stage.",
   "max": null,
   "box": "description",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -422,10 +422,10 @@
   "offset": 890,
   "line": 38,
   "jp": "『魔法少女リリカルなのは』[p]シリーズに関する情報や、[p]『デジタルなのは』の次号予告等、[p]なのは関連映像を毎回お届け！",
-  "en": "",
+  "en": "News about the Magical Girl[p]Lyrical Nanoha series,[p]previews of the next Digital[p]Nanoha and more: every[p]issue brings you Nanoha[p]footage!",
   "max": null,
   "box": "description",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -433,10 +433,10 @@
   "offset": 1010,
   "line": 39,
   "jp": "人気のイラストレーターたちが[p]「なのは」を描くコラボレーション[p]イラストのカスタムテーマを毎号[p]１種収録！あなたのPSPⓇを[p]毎月なのは色に染めます♪",
-  "en": "",
+  "en": "Popular illustrators draw[p]Nanoha! Every issue[p]includes one custom theme[p]with art from this special[p]collaboration. Give your[p]PSP® a fresh Nanoha look[p]every month♪",
   "max": null,
   "box": "description",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -444,10 +444,10 @@
   "offset": 1164,
   "line": 40,
   "jp": "「デジタルなのは」製作スタッフ[p]を紹介します。",
-  "en": "",
+  "en": "Meet the staff who made[p]Digital Nanoha.",
   "max": null,
   "box": "description",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -456,10 +456,10 @@
   "line": 41,
   "dup": "utf16_041",
   "jp": "のカスタムテーマをインストールします。[n]インストールするには[n]",
-  "en": "",
+  "en": "[n]This custom theme will be installed.[n]Installing it requires ",
   "max": null,
   "box": "dialog",
-  "status": "todo",
+  "status": "done",
   "notes": "The game inserts a number between lines 41 and 42."
  },
  {
@@ -468,10 +468,10 @@
   "line": 42,
   "dup": "utf16_041",
   "jp": "KBの空き容量が必要となります。[n]インストール中は[n]メモリースティック™を抜かないでください。[p]インストールしてもよろしいですか？",
-  "en": "",
+  "en": " KB of free space.[n]Do not remove the Memory Stick™[n]during installation.[p]Do you want to install it?",
   "max": null,
   "box": "dialog",
-  "status": "todo",
+  "status": "done",
   "notes": "The game inserts a number between lines 41 and 42."
  },
  {
@@ -479,10 +479,10 @@
   "offset": 1414,
   "line": 43,
   "jp": "インストール開始[p]キャンセル",
-  "en": "",
+  "en": "Install[p]Cancel",
   "max": null,
   "box": "choice",
-  "status": "todo",
+  "status": "done",
   "notes": "[p] separates choices."
  },
  {
@@ -490,10 +490,10 @@
   "offset": 1446,
   "line": 44,
   "jp": "メモリースティック™が入っていません。[n]処理を中断します。",
-  "en": "",
+  "en": "No Memory Stick™ is inserted.[n]The operation was canceled.",
   "max": null,
   "box": "dialog",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -501,10 +501,10 @@
   "offset": 1508,
   "line": 45,
   "jp": "カスタムテーマをインストールしています。[n]メモリースティック™を抜かないでください。",
-  "en": "",
+  "en": "Installing the custom theme.[n]Do not remove the Memory Stick™.",
   "max": null,
   "box": "dialog",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -512,10 +512,10 @@
   "offset": 1596,
   "line": 46,
   "jp": "は[n]すでに存在しています。[n]上書きしてもよろしいですか？[p]なお、上書き中にメモリースティック™を抜いた場合[n]ファイルが壊れる可能性があります。[n]メモリースティック™を抜かないでください。",
-  "en": "",
+  "en": "[n]already exists.[n]Do you want to overwrite it?[p]If you remove the Memory Stick™ while it is[n]being overwritten, the file may be corrupted.[n]Do not remove the Memory Stick™.",
   "max": null,
   "box": "dialog",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -524,10 +524,10 @@
   "line": 47,
   "dup": "utf16_047",
   "jp": "記録メディアの空き容量が不足しています。[n]",
-  "en": "",
+  "en": "There is not enough free space[n]on the storage media.[n]At least ",
   "max": null,
   "box": "dialog",
-  "status": "todo",
+  "status": "done",
   "notes": "The game inserts a number between lines 47 and 48."
  },
  {
@@ -536,10 +536,10 @@
   "line": 48,
   "dup": "utf16_047",
   "jp": "KB以上の空き容量を確保するために[n]既存のセーブデータを削除してください。",
-  "en": "",
+  "en": " KB of free space is needed.[n]Please delete some existing save data.",
   "max": null,
   "box": "dialog",
-  "status": "todo",
+  "status": "done",
   "notes": "The game inserts a number between lines 47 and 48."
  },
  {
@@ -547,10 +547,10 @@
   "offset": 1910,
   "line": 49,
   "jp": "インストールが終了しました。",
-  "en": "",
+  "en": "Installation is complete.",
   "max": null,
   "box": "dialog",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -558,10 +558,10 @@
   "offset": 1942,
   "line": 50,
   "jp": "前の項目",
-  "en": "",
+  "en": "Previous",
   "max": null,
   "box": "guide",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -569,10 +569,10 @@
   "offset": 1954,
   "line": 51,
   "jp": "次の項目",
-  "en": "",
+  "en": "Next",
   "max": null,
   "box": "guide",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -580,10 +580,10 @@
   "offset": 1966,
   "line": 52,
   "jp": "戻る",
-  "en": "",
+  "en": "Back",
   "max": null,
   "box": "guide",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -591,10 +591,10 @@
   "offset": 1974,
   "line": 53,
   "jp": "決定する",
-  "en": "",
+  "en": "Select",
   "max": null,
   "box": "guide",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -602,10 +602,10 @@
   "offset": 1986,
   "line": 54,
   "jp": "カスタムテーマ",
-  "en": "",
+  "en": "Custom Themes",
   "max": null,
   "box": "theme",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -613,10 +613,10 @@
   "offset": 2004,
   "line": 55,
   "jp": "前の項目",
-  "en": "",
+  "en": "Previous",
   "max": null,
   "box": "guide",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -624,10 +624,10 @@
   "offset": 2016,
   "line": 56,
   "jp": "次の項目",
-  "en": "",
+  "en": "Next",
   "max": null,
   "box": "guide",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -635,10 +635,10 @@
   "offset": 2028,
   "line": 57,
   "jp": "戻る",
-  "en": "",
+  "en": "Back",
   "max": null,
   "box": "guide",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -646,10 +646,10 @@
   "offset": 2036,
   "line": 58,
   "jp": "決定する",
-  "en": "",
+  "en": "Select",
   "max": null,
   "box": "guide",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -657,10 +657,10 @@
   "offset": 2048,
   "line": 59,
   "jp": "ムービー",
-  "en": "",
+  "en": "Movies",
   "max": null,
   "box": "movie",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -668,10 +668,10 @@
   "offset": 2060,
   "line": 60,
   "jp": "記録メディアをチェックしています。[p]メモリースティック™を抜かないでください。",
-  "en": "",
+  "en": "Checking the storage media.[p]Do not remove the Memory Stick™.",
   "max": null,
   "box": "dialog",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -680,10 +680,10 @@
   "line": 61,
   "dup": "utf16_061",
   "jp": "メモリースティック™が入っていません。[n]セーブデータを作成するには[n]",
-  "en": "",
+  "en": "No Memory Stick™ is inserted.[n]Save data requires ",
   "max": null,
   "box": "dialog",
-  "status": "todo",
+  "status": "done",
   "notes": "The game inserts a number between lines 61 and 62."
  },
  {
@@ -692,10 +692,10 @@
   "line": 62,
   "dup": "utf16_061",
   "jp": "KBの空き容量が必要です。[p]ゲームプレイ中でもセーブデータを作成できますが[n]既存セーブデータへの抜き替えはできません。[n]作成した際は、ゲームを終了するまで[n]メモリースティック™を抜かないでください。[p]このままゲームを開始しますか？",
-  "en": "",
+  "en": " KB of free space.[p]You can also create save data during play, but you[n]cannot switch to other existing save data.[n]Once it is created, do not remove the[n]Memory Stick™ until you exit the game.[p]Do you want to start the game as is?",
   "max": null,
   "box": "dialog",
-  "status": "todo",
+  "status": "done",
   "notes": "The game inserts a number between lines 61 and 62."
  },
  {
@@ -704,10 +704,10 @@
   "line": 63,
   "dup": "utf16_063",
   "jp": "記録メディア内に[n]セーブデータが見当たりません。[n]セーブデータを作成するには[n]",
-  "en": "",
+  "en": "No save data was found[n]on the storage media.[n]Save data requires ",
   "max": null,
   "box": "dialog",
-  "status": "todo",
+  "status": "done",
   "notes": "The game inserts a number between lines 63 and 64."
  },
  {
@@ -716,10 +716,10 @@
   "line": 64,
   "dup": "utf16_063",
   "jp": "KBの空き容量が必要です。[p]作成した際は、ゲームを終了するまで[n]メモリースティック™を抜かないでください。[n]既存セーブデータへの抜き替えはできません。[p]新しくセーブデータを[n]作成してもよろしいでしょうか？",
-  "en": "",
+  "en": " KB of free space.[p]Once it is created, do not remove the[n]Memory Stick™ until you exit the game.[n]You cannot switch to other existing save data.[p]Do you want to create[n]new save data?",
   "max": null,
   "box": "dialog",
-  "status": "todo",
+  "status": "done",
   "notes": "The game inserts a number between lines 63 and 64."
  },
  {
@@ -728,10 +728,10 @@
   "line": 65,
   "dup": "utf16_065",
   "jp": "記録メディアの[n]空き容量が不足しています。[p]後、",
-  "en": "",
+  "en": "There is not enough free space[n]on the storage media.[p]At least ",
   "max": null,
   "box": "dialog",
-  "status": "todo",
+  "status": "done",
   "notes": "The game inserts a number between lines 65 and 66."
  },
  {
@@ -740,10 +740,10 @@
   "line": 66,
   "dup": "utf16_065",
   "jp": "KB以上の空き容量を確保するために[n]既存のセーブデータを削除してください。",
-  "en": "",
+  "en": " KB more is needed.[n]Please delete some existing save data.",
   "max": null,
   "box": "dialog",
-  "status": "todo",
+  "status": "done",
   "notes": "The game inserts a number between lines 65 and 66."
  },
  {
@@ -751,10 +751,10 @@
   "offset": 2868,
   "line": 67,
   "jp": "セーブデータを作成しています。[p]メモリースティック™を[n]抜き差ししないでください！",
-  "en": "",
+  "en": "Creating save data.[p]Do not insert or remove[n]the Memory Stick™!",
   "max": null,
   "box": "dialog",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -762,10 +762,10 @@
   "offset": 2954,
   "line": 68,
   "jp": "メモリースティック™が抜かれました。[p]処理を中断します。",
-  "en": "",
+  "en": "The Memory Stick™ was removed.[p]The operation was canceled.",
   "max": null,
   "box": "dialog",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -773,10 +773,10 @@
   "offset": 3014,
   "line": 69,
   "jp": "ロックのかかった記録メディアを検出しました[p]処理を中断します。",
-  "en": "",
+  "en": "The storage media is locked.[p]The operation was canceled.",
   "max": null,
   "box": "dialog",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -784,10 +784,10 @@
   "offset": 3080,
   "line": 70,
   "jp": "スリープモードに移行しました。[p]リトライしますか？",
-  "en": "",
+  "en": "The system entered sleep mode.[p]Do you want to try again?",
   "max": null,
   "box": "dialog",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -795,10 +795,10 @@
   "offset": 3134,
   "line": 71,
   "jp": "セーブデータを作成しました。[n]ゲームを終了するまで[n]メモリースティック™を抜かないでください。",
-  "en": "",
+  "en": "The save data was created.[n]Do not remove the Memory Stick™[n]until you exit the game.",
   "max": null,
   "box": "dialog",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -806,10 +806,10 @@
   "offset": 3232,
   "line": 72,
   "jp": "ロードに失敗しました。[p]セーブデータが破損しているため削除します。",
-  "en": "",
+  "en": "Loading failed.[p]The save data is corrupted and will be deleted.",
   "max": null,
   "box": "dialog",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -817,10 +817,10 @@
   "offset": 3302,
   "line": 73,
   "jp": "セーブデータを削除中",
-  "en": "",
+  "en": "Deleting save data.",
   "max": null,
   "box": "dialog",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -828,10 +828,10 @@
   "offset": 3326,
   "line": 74,
   "jp": "セーブデータを削除しました。",
-  "en": "",
+  "en": "The save data was deleted.",
   "max": null,
   "box": "dialog",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -839,10 +839,10 @@
   "offset": 3358,
   "line": 75,
   "jp": "読み込みが完了しました。[n]ゲームを終了するまで[n]メモリースティック™を抜かないでください。",
-  "en": "",
+  "en": "Loading is complete.[n]Do not remove the Memory Stick™[n]until you exit the game.",
   "max": null,
   "box": "dialog",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -850,10 +850,10 @@
   "offset": 3452,
   "line": 76,
   "jp": "読み込みが完了しました。",
-  "en": "",
+  "en": "Loading is complete.",
   "max": null,
   "box": "dialog",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -861,10 +861,10 @@
   "offset": 3480,
   "line": 77,
   "jp": "システムデータを保存しますがよろしいですか？",
-  "en": "",
+  "en": "Do you want to save the system data?",
   "max": null,
   "box": "dialog",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -872,10 +872,10 @@
   "offset": 3528,
   "line": 78,
   "jp": "システムデータを保存しています。[p]メモリースティック™を[n]抜き差ししないでください！",
-  "en": "",
+  "en": "Saving the system data.[p]Do not insert or remove[n]the Memory Stick™!",
   "max": null,
   "box": "dialog",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -883,10 +883,10 @@
   "offset": 3616,
   "line": 79,
   "jp": "システムデータを保存しました。",
-  "en": "",
+  "en": "The system data was saved.",
   "max": null,
   "box": "dialog",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -894,10 +894,10 @@
   "offset": 3650,
   "line": 80,
   "jp": "アクセスエラーが発生しました。[p]処理を中断します。",
-  "en": "",
+  "en": "An access error occurred.[p]The operation was canceled.",
   "max": null,
   "box": "dialog",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -905,10 +905,10 @@
   "offset": 3704,
   "line": 81,
   "jp": "メモリースティック™が入っていません。[p]処理を中断します。",
-  "en": "",
+  "en": "No Memory Stick™ is inserted.[p]The operation was canceled.",
   "max": null,
   "box": "dialog",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -916,10 +916,10 @@
   "offset": 3766,
   "line": 82,
   "jp": "クロック設定",
-  "en": "",
+  "en": "Clock Settings",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -927,10 +927,10 @@
   "offset": 3782,
   "line": 83,
   "jp": "ヴィネット設定",
-  "en": "",
+  "en": "Vinette Settings",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -938,10 +938,10 @@
   "offset": 3800,
   "line": 84,
   "jp": "データ一覧",
-  "en": "",
+  "en": "Data List",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -949,10 +949,10 @@
   "offset": 3814,
   "line": 85,
   "jp": "前の項目",
-  "en": "",
+  "en": "Previous",
   "max": null,
   "box": "guide",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -960,10 +960,10 @@
   "offset": 3826,
   "line": 86,
   "jp": "次の項目",
-  "en": "",
+  "en": "Next",
   "max": null,
   "box": "guide",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -971,10 +971,10 @@
   "offset": 3838,
   "line": 87,
   "jp": "戻る",
-  "en": "",
+  "en": "Back",
   "max": null,
   "box": "guide",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -982,10 +982,10 @@
   "offset": 3846,
   "line": 88,
   "jp": "詳細設定",
-  "en": "",
+  "en": "Details",
   "max": null,
   "box": "guide",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -993,10 +993,10 @@
   "offset": 3858,
   "line": 89,
   "jp": "設定終了",
-  "en": "",
+  "en": "Finish",
   "max": null,
   "box": "guide",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1004,10 +1004,10 @@
   "offset": 3870,
   "line": 90,
   "jp": "音量確認",
-  "en": "",
+  "en": "Listen",
   "max": null,
   "box": "guide",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1015,10 +1015,10 @@
   "offset": 3882,
   "line": 91,
   "jp": "0",
-  "en": "",
+  "en": "0",
   "max": null,
   "box": "numeric",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1026,10 +1026,10 @@
   "offset": 3888,
   "line": 92,
   "jp": "1",
-  "en": "",
+  "en": "1",
   "max": null,
   "box": "numeric",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1037,10 +1037,10 @@
   "offset": 3894,
   "line": 93,
   "jp": "2",
-  "en": "",
+  "en": "2",
   "max": null,
   "box": "numeric",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1048,10 +1048,10 @@
   "offset": 3900,
   "line": 94,
   "jp": "3",
-  "en": "",
+  "en": "3",
   "max": null,
   "box": "numeric",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1059,10 +1059,10 @@
   "offset": 3906,
   "line": 95,
   "jp": "4",
-  "en": "",
+  "en": "4",
   "max": null,
   "box": "numeric",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1070,10 +1070,10 @@
   "offset": 3912,
   "line": 96,
   "jp": "5",
-  "en": "",
+  "en": "5",
   "max": null,
   "box": "numeric",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1081,10 +1081,10 @@
   "offset": 3918,
   "line": 97,
   "jp": "6",
-  "en": "",
+  "en": "6",
   "max": null,
   "box": "numeric",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1092,10 +1092,10 @@
   "offset": 3924,
   "line": 98,
   "jp": "7",
-  "en": "",
+  "en": "7",
   "max": null,
   "box": "numeric",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1103,10 +1103,10 @@
   "offset": 3930,
   "line": 99,
   "jp": "8",
-  "en": "",
+  "en": "8",
   "max": null,
   "box": "numeric",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1114,10 +1114,10 @@
   "offset": 3936,
   "line": 100,
   "jp": "9",
-  "en": "",
+  "en": "9",
   "max": null,
   "box": "numeric",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1125,10 +1125,10 @@
   "offset": 3942,
   "line": 101,
   "jp": "誕生日",
-  "en": "",
+  "en": "Birthday (M/D)",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1136,10 +1136,10 @@
   "offset": 3952,
   "line": 102,
   "jp": "月",
-  "en": "",
+  "en": " / ",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1147,10 +1147,10 @@
   "offset": 3958,
   "line": 103,
   "jp": "日",
-  "en": "",
+  "en": " ",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1158,10 +1158,10 @@
   "offset": 3964,
   "line": 104,
   "jp": "アラーム設定",
-  "en": "",
+  "en": "Alarm",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1169,10 +1169,10 @@
   "offset": 3980,
   "line": 105,
   "jp": "時",
-  "en": "",
+  "en": " : ",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1180,10 +1180,10 @@
   "offset": 3986,
   "line": 106,
   "jp": "分",
-  "en": "",
+  "en": " ",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1191,10 +1191,10 @@
   "offset": 3992,
   "line": 107,
   "jp": "アラーム音量",
-  "en": "",
+  "en": "Alarm Volume",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1202,10 +1202,10 @@
   "offset": 4008,
   "line": 108,
   "jp": "アラームパターン",
-  "en": "",
+  "en": "Alarm Pattern",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1213,10 +1213,10 @@
   "offset": 4028,
   "line": 109,
   "jp": "なし",
-  "en": "",
+  "en": "Off",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1224,10 +1224,10 @@
   "offset": 4036,
   "line": 110,
   "jp": "毎日",
-  "en": "",
+  "en": "Every Day",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1235,10 +1235,10 @@
   "offset": 4044,
   "line": 111,
   "jp": "平日(月～土)",
-  "en": "",
+  "en": "Mon-Sat",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1246,10 +1246,10 @@
   "offset": 4062,
   "line": 112,
   "jp": "休日(日、祝祭日)",
-  "en": "",
+  "en": "Sun/Holidays",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1257,10 +1257,10 @@
   "offset": 4084,
   "line": 113,
   "jp": "１回",
-  "en": "",
+  "en": "Once",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1268,10 +1268,10 @@
   "offset": 4092,
   "line": 114,
   "jp": "ボイス１",
-  "en": "",
+  "en": "Voice 1",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1279,10 +1279,10 @@
   "offset": 4104,
   "line": 115,
   "jp": "ボイス２",
-  "en": "",
+  "en": "Voice 2",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1290,10 +1290,10 @@
   "offset": 4116,
   "line": 116,
   "jp": "SE",
-  "en": "",
+  "en": "Sound",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1301,10 +1301,10 @@
   "offset": 4124,
   "line": 117,
   "jp": "スヌーズ設定",
-  "en": "",
+  "en": "Snooze",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1312,10 +1312,10 @@
   "offset": 4140,
   "line": 118,
   "jp": "なし",
-  "en": "",
+  "en": "Off",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1323,10 +1323,10 @@
   "offset": 4148,
   "line": 119,
   "jp": "５分",
-  "en": "",
+  "en": "5 minutes",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1334,10 +1334,10 @@
   "offset": 4156,
   "line": 120,
   "jp": "１０分",
-  "en": "",
+  "en": "10 minutes",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1345,10 +1345,10 @@
   "offset": 4166,
   "line": 121,
   "jp": "１５分",
-  "en": "",
+  "en": "15 minutes",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1356,10 +1356,10 @@
   "offset": 4176,
   "line": 122,
   "jp": "時報設定",
-  "en": "",
+  "en": "Time Signal",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1367,10 +1367,10 @@
   "offset": 4188,
   "line": 123,
   "jp": "なし",
-  "en": "",
+  "en": "Off",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1378,10 +1378,10 @@
   "offset": 4196,
   "line": 124,
   "jp": "あり",
-  "en": "",
+  "en": "On",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1389,10 +1389,10 @@
   "offset": 4204,
   "line": 125,
   "jp": "バックライト",
-  "en": "",
+  "en": "Backlight",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1400,10 +1400,10 @@
   "offset": 4220,
   "line": 126,
   "jp": "ON",
-  "en": "",
+  "en": "On",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1411,10 +1411,10 @@
   "offset": 4228,
   "line": 127,
   "jp": "OFF",
-  "en": "",
+  "en": "Off",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1422,10 +1422,10 @@
   "offset": 4238,
   "line": 128,
   "jp": "モード",
-  "en": "",
+  "en": "Mode",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1433,10 +1433,10 @@
   "offset": 4248,
   "line": 129,
   "jp": "オートセレクト",
-  "en": "",
+  "en": "Auto Select",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1444,10 +1444,10 @@
   "offset": 4266,
   "line": 130,
   "jp": "カスタム",
-  "en": "",
+  "en": "Custom",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1455,10 +1455,10 @@
   "offset": 4278,
   "line": 131,
   "jp": "ルーム設定",
-  "en": "",
+  "en": "Room",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1466,10 +1466,10 @@
   "offset": 4292,
   "line": 132,
   "jp": "イベント設定",
-  "en": "",
+  "en": "Event",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1477,10 +1477,10 @@
   "offset": 4308,
   "line": 133,
   "jp": "メイン衣装設定",
-  "en": "",
+  "en": "Main Outfit",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1488,10 +1488,10 @@
   "offset": 4326,
   "line": 134,
   "jp": "サブ衣装設定",
-  "en": "",
+  "en": "Second Outfit",
   "max": null,
   "box": "clock",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1499,10 +1499,10 @@
   "offset": 4342,
   "line": 135,
   "jp": "Vol.%dのデータが破損しています",
-  "en": "",
+  "en": "The data for Volume %d is corrupted.",
   "max": null,
   "box": "dialog",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1510,10 +1510,10 @@
   "offset": 4382,
   "line": 136,
   "jp": "Vol.%dのライセンスが不正です。[p]ダウンロードしたPSPⓇ (PlayStationⓇPortable)で[n]起動してください",
-  "en": "",
+  "en": "The license for Volume %d is invalid.[p]Start it on the PSP® (PlayStation®Portable)[n]that was used to download it.",
   "max": null,
   "box": "dialog",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {

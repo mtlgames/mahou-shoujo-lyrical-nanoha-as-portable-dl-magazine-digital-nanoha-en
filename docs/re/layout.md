@@ -42,6 +42,8 @@ Give it its own line by starting 41 and 46 with a break. The actual names aren't
   end by x469. The first row starts at y96. Keep the last above the controls. For choices,
   `[p]` separates options horizontally. Keep the option count. The menu title, subtitle and
   description are drawn at different scales.
+- "Previous" and "Next" have their own group, `guide_item` (88 px): they start at x97, before the next
+  icon at x173. The Confirm label keeps the narrower `guide` limit.
 - The JSON IDs are zero-based. A marker like `[63]` is `utf16_063`. For `warp.py view` add one.
   The ELF marker uses the last four hex digits of the file offset. The two tiny slots use
   `[B]` and `[.]`. Date and time suffixes 102, 103, 105 and 106 use `[i]`, `[j]`, `[l]` and

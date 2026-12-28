@@ -15,10 +15,10 @@
   "offset": 11,
   "line": 1,
   "jp": "魔法少女リリカルなのはA'ｓPORTABLE　DLマガジン　デジタルなのは　カタログバインダー",
-  "en": "",
+  "en": "Magical Girl Lyrical Nanoha A's Portable: DL Magazine Digital Nanoha - Catalog Binder",
   "max": null,
   "box": "save",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -26,10 +26,10 @@
   "offset": 130,
   "line": 2,
   "jp": "セーブデータ",
-  "en": "",
+  "en": "Save Data",
   "max": null,
   "box": "save",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -37,10 +37,10 @@
   "offset": 150,
   "line": 3,
   "jp": "「魔法少女リリカルなのはA'ｓPORTABLE　DLマガジン　デジタルなのは　カタログバインダー」のセーブデータです。",
-  "en": "",
+  "en": "Save data for \"Magical Girl Lyrical Nanoha A's Portable: DL Magazine Digital Nanoha - Catalog Binder\".",
   "max": null,
   "box": "save",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -70,10 +70,10 @@
   "offset": 321,
   "line": 6,
   "jp": "魔法少女リリカルなのはA's PORTABLE－THE BATTLE OF ACES－",
-  "en": "",
+  "en": "Magical Girl Lyrical Nanoha A's Portable: The Battle of Aces",
   "max": null,
   "box": "save",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -81,10 +81,10 @@
   "offset": 392,
   "line": 7,
   "jp": "アペンドデータ",
-  "en": "",
+  "en": "Append Data",
   "max": null,
   "box": "save",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -92,10 +92,10 @@
   "offset": 415,
   "line": 8,
   "jp": "「魔法少女リリカルなのはA's PORTABLE－THE BATTLE OF ACES－」のアペンドデータです。",
-  "en": "",
+  "en": "Append data for \"Magical Girl Lyrical Nanoha A's Portable: The Battle of Aces\".",
   "max": null,
   "box": "save",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {

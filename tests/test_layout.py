@@ -40,7 +40,7 @@ class Layout(unittest.TestCase):
         for key, text in [("utf16_077", "M" * 28 + "I"), ("utf16_042", "M" * 25),
                           ("utf16_046", "overwrite?"), ("utf16_036", "[p]".join(["text"] * 12)),
                           ("utf16_021", "Two[n]lines"), ("utf16_017", "Yes"), ("utf16_064", "M" * 25),
-                          ("utf16_067", "[n]".join(["text"] * 10)), ("utf16_085", "WWWWW"),
+                          ("utf16_067", "[n]".join(["text"] * 10)), ("utf16_085", "WWWWWW"),
                           ("utf16_114", "MMMMMMM"), ("utf16_103", "Month"), ("utf16_079", "Bad_")]:
             with self.subTest(key=key), self.assertRaises(ValueError):
                 layout.measure(self.rows, {**self.tags, key: text})

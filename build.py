@@ -28,7 +28,12 @@ def archives(first_edits, resource_edits):
 
 
 def edits():
-    return archives({}, {})
+    """script/ (text), gfx/ (still images) and script/credits.tsv (the staff movie)."""
+    import extract
+    import gfx
+    import insert
+    import staff
+    return {**insert.edits(extract.sources(), *insert.english(), gfx.resource_edits()), **gfx.disc_edits(), **staff.disc_edits()}
 
 
 def build(out=disc.BUILD, repl=None):

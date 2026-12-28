@@ -1,4 +1,5 @@
 """Build disc edits for the four script banks from a mapping of text IDs to strings."""
+import json
 import re
 from tempfile import TemporaryDirectory
 from pathlib import Path
@@ -25,6 +26,23 @@ def encode(bank, row, value):
     return data
 
 
+def keep_jp():
+    """Ids that stay Japanese, from script/keep_jp.txt ("id reason" lines)."""
+    lines = (extract.SCRIPT / "keep_jp.txt").read_text("utf8").splitlines()
+    return {line.split()[0] for line in lines if line.strip() and not line.startswith("#")}
+
+
+def english():
+    """(banks, {id: text to insert}) from script/. A string with no English fails unless keep_jp.txt lists it."""
+    banks = {bank: json.loads((extract.SCRIPT / f"{bank}.json").read_text("utf8")) for bank in extract.ENCODING}
+    keep = keep_jp()
+    values = {r["id"]: r["jp"] if r["id"] in keep else r["en"]
+              for rows in banks.values() for r in rows if r["status"] != "data"}
+    if missing := [k for k, v in values.items() if not v]:
+        raise ValueError(f"no English: {missing}")
+    return banks, values
+
+
 def signed(elf):
     import pyeboot
 
@@ -39,7 +57,8 @@ def signed(elf):
         return program.read_bytes()
 
 
-def edits(src, banks, values):
+def edits(src, banks, values, resource=None):
+    """{path in the image: new bytes}. resource: more edits to resource.dat, {leaf path: unpacked bytes}."""
     import build
 
     expected = {r["id"] for rows in banks.values() for r in rows if r["status"] != "data"}
@@ -61,4 +80,5 @@ def edits(src, banks, values):
         elf[start:start + size] = data.ljust(size, b"\0")
     title = values["sfo_TITLE"]
     encode("sfo", banks["sfo"][0], title)
-    return {**build.archives(files, {}), disc.EBOOT: signed(elf), disc.SFO: sfo.set_str(src["sfo"], "TITLE", title)}
+    return {**build.archives(files, resource or {}), disc.EBOOT: signed(elf),
+            disc.SFO: sfo.set_str(src["sfo"], "TITLE", title)}

@@ -1,0 +1,2 @@
+# id reason
+elf_12a480 joins two names read from the downloaded Japanese magazine data (code at 0x70f48)

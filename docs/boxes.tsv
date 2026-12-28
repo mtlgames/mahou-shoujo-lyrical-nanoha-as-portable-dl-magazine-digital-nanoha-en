@@ -3,6 +3,7 @@
 dialog	px	509	work/qa/marker/save_prompt.png	Stored breaks. 9 lines with two paragraph gaps and choices. Includes inserted text.
 issue	px	252	work/qa/marker/load_failed.png	One line substituted for %s. Also check the surrounding dialog.
 guide	px	72	work/qa/marker/menu_clock.png	One line. Confirm starts at x417. Clock guides also tested.
+guide_item	px	88	work/qa/marker/menu_clock.png	Previous and next. Starts at x97. The next icon is at x173 (slash at x160 on clock pages).
 clock	px	144	work/qa/marker/clock_settings.png	One line starting at x228. Voice follows at x369.
 unit	px	36	work/qa/marker/clock_settings.png	One line after two digits. x257 to next digit at x289.
 voice	px	108	work/qa/marker/clock_settings.png	One line starting at x369. Stay inside x470.
@@ -13,10 +14,10 @@ start	px	200	work/qa/marker/title_cache.png	Cached string viewed in dialog. Actu
 copyright	px	509	work/qa/marker/title_cache.png	Cached string viewed in dialog. Visible copyright is GIM 176.
 heading	px	216	work/qa/marker/menu_clock.png	One line centered at x115. Also tested on clock tabs.
 menu	px	198	work/qa/marker/menu_clock.png	One line centered at x370. Bigger than subtitle.
-subtitle	px	234	work/qa/marker/menu_clock.png	One line centered at x370 above menu name.
+subtitle	px	240	work/qa/marker/menu_clock.png	One line centered at x370 above menu name.
 description	px	288	work/qa/marker/description.png	Up to 11 rows with [p], x289..469, y96..215.
 install	px	144	work/qa/marker/install.png	One line per choice, separated by [p].
-setting	px	144	work/qa/marker/clock_settings.png	One line x64..187 before cursor at x196.
+setting	px	147	work/qa/marker/clock_settings.png	One line x64..187 before cursor at x196.
 save_title	px	127	work/qa/marker/metadata.png	UTF-8 bytes. SFO TITLE.
 save_label	px	127	work/qa/marker/metadata.png	UTF-8 bytes. SFO SAVEDATA_TITLE.
 save_detail	px	1023	work/qa/marker/metadata.png	UTF-8 bytes. SFO SAVEDATA_DETAIL.

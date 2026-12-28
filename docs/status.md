@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 6. Translation, graphics and review next. Phases 0 through 5 passed on 2026-12-29.
+- **Phase:** 7. Insert, fit, check. Phases 0 through 6 passed on 2026-12-29.
 - **Done:**
   - Repo wired: check, pre-commit hook, `rom.sha1`, PPSSPP headless (qa-4) and window build (v2.0.2). Smoke route
     `tools/routes/boot.txt`: cold boot -> main menu.
@@ -20,11 +20,19 @@ Updated at the end of every session. Keep it to what the next session needs; his
   - Diagnostic ISO at `build/marker.iso`. Keep the proportional font. See `docs/re/layout.md` for marker keys,
     the 509 px texture ceiling and the smaller per-field limits in `docs/boxes.tsv`. The title's copyright is
     in GIM 176 even after marking `utf16_020`. Added it to the graphics survey.
-    `python -X utf8 tools/marker.py check` passed for 197 records, 21 groups and 19 scenes. PPSSPP only.
-- **Next (phase 6):** prepare translation and graphics batches, update the glossary and run independent reviews
-  with codex. Read `docs/decisions.md`. Use `tools/layout.py` for grouping and pixel limits and `tools/insert.py`
-  for encoded slots and printf checks. Preserve `status: data`. The five issue-name tables each have seven entries.
-  Use the original art for the survey in `docs/re/graphics.md`, including the staff movie.
+    `python -X utf8 tools/marker.py check` passed for 197 records, 22 groups and 19 scenes. PPSSPP only.
+  - All 196 strings are in English (`・` at 0x12a480 stays, `script/keep_jp.txt`). Codex reviewed the lines and both
+    story-pass chapters (`docs/synopsis.md`): no Critical or Important left. Verdicts in `work/qa/story/`.
+  - Nine images redrawn (`tools/gfx.py` -> `gfx/`) and the staff movie (`script/credits.tsv`, `tools/staff.py`). Codex
+    reviewed the images and the credits. Method: `docs/re/graphics.md`. Name readings: `docs/credits.md`.
+  - `build.py` already inserts text, images and movie. All 19 scenes were toured on an English build: no overflow, and
+    the blank date and time units and "Previous" fit. That was the agent's own look, not the phase 8 gate. That build
+    had the original staff movie. The full build passed smoke, and `staff_roll` plays the English movie on it.
+- **Next (phase 7):** set the phase's `check`. Tick the two lines of `docs/polish.md`: fix them with `batches.py fix`,
+  then run `chapters`, `qa_gate.py init` and a new story pass for the changed chapter. Add a `romdiff.py` check that
+  only the intended files change on the disc.
+- **Memory:** other jobs share this machine. `tools/staff.py build` failed twice when memory ran out. Run it alone.
+  It takes about 3 minutes and only runs when the credits or its code change.
 - **Later:**
   - Phase 7/8: a changed EBOOT moves the code addresses in `warp.py` (`GATES`, `SET_STATE`) and `scenes.tsv` only if
     code is added or removed; in-place string edits don't.
@@ -34,5 +42,8 @@ Updated at the end of every session. Keep it to what the next session needs; his
 - **Open bugs:** none in the build.
 - **Not checked:** keyboard input in the PPSSPP window (`tools/ppsspp/`), because the run is unattended. Whether the
   voice clips play with text on screen.
-- **Waiting on the user:** (not blocking) do you have the downloaded magazine data (準備号 to 第六号)? Without it the
-  screens above stay closed; work carries on without it.
+- **Waiting on the user:** (none of these stops the work)
+  - Do you have the downloaded magazine data (準備号 to 第六号)? Without it the screens above stay closed.
+  - The alarm list says "Mon-Sat" and "Sun/Holidays", against the no-abbreviations rule: the full names don't fit
+    before the next column (D10). Is that fine, or should a later phase move the column in code?
+  - Some staff names are likely readings, not known ones (`docs/credits.md`). Do you know any of them?

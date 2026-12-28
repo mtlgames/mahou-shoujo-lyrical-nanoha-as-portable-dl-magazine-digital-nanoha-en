@@ -1,0 +1,109 @@
+card	y	x	align	jp	en
+1	149	196	r	原作	Original Work
+1	149	242	l	都築 真紀	Masaki Tsuzuki
+cast	61	240	c	声の出演	Cast
+2	133	227	r	高町 なのは	Nanoha Takamachi
+2	133	277	l	田村 ゆかり	Yukari Tamura
+2	153	227	r	フェイト・テスタロッサ	Fate Testarossa
+2	153	277	l	水樹 奈々	Nana Mizuki
+2	173	227	r	八神 はやて	Hayate Yagami
+2	173	277	l	植田 佳奈	Kana Ueda
+3	110	205	r	シグナム	Signum
+3	110	245	l	清水 香里	Kaori Shimizu
+3	130	205	r	ヴィータ	Vita
+3	130	245	l	真田 アサミ	Asami Sanada
+3	150	205	r	シャマル	Shamal
+3	150	245	l	柚木 涼香	Ryoka Yuzuki
+3	170	205	r	リインフォース	Reinforce
+3	170	245	l	小林 沙苗	Sanae Kobayashi
+3	206	205	r	クロノ・ハラオウン	Chrono Harlaown
+3	206	245	l	高橋 美佳子	Mikako Takahashi
+4	122	220	c	コンテンツ開発スタッフ	Content Development Staff
+4	161	200	r	企画・ディレクション	Planning & Direction
+4	161	235	l	小林 信行	Nobuyuki Kobayashi
+4	199	200	r	シナリオ	Scenario
+4	199	235	l	喜多 雅	Miyabi Kita
+5	120	185	r	プランニング	Planning
+5	120	243	l	小林 武	Takeshi Kobayashi
+5	140	243	l	金子 友裕	Tomohiro Kaneko
+5	197	185	r	プログラム	Programming
+5	197	243	l	GPGA	GPGA
+5	217	243	l	The_FOOL	The_FOOL
+6	75	205	r	2Dグラフィックディレクション	2D Graphics Direction
+6	75	255	l	きなこひろ	Kinakohiro
+6	113	205	r	原画	Original Art
+6	113	255	l	きなこひろ	Kinakohiro
+6	133	255	l	曳山 トク	Toku Hikiyama
+6	171	205	r	CG彩色	CG Coloring
+6	171	255	l	灘岡 三紗子	Misako Nadaoka
+6	191	255	l	西之園 祐貴	Yuki Nishinosono
+6	229	205	r	システムグラフィックデザイン	System Graphics Design
+6	229	255	l	長岡 建蔵	Kenzo Nagaoka
+7	75	150	r	3Dディレクション	3D Direction
+7	75	180	l	小野口 正法	Masanori Onoguchi
+7	108	150	r	3Dモデル作成	3D Modeling
+7	108	180	l	西原 理恵	Rie Nishihara
+7	108	308	l	中嶋 瑞穂	Mizuho Nakajima
+7	127	180	l	押見 綾乃	Ayano Oshimi
+7	127	308	l	土方 怜史	Satoshi Hijikata
+7	146	180	l	馬場 麻菜美	Manami Baba
+7	178	180	l	柳 登志夫	Toshio Yanagi
+7	197	180	l	長水 望	Nozomi Nagamizu
+7	229	180	l	森下 銕明	Tetsuaki Morishita
+8	102	203	r	サウンドエフェクト制作	Sound Effects Production
+8	102	248	l	株式会社 ノイジークローク	noisycroak Co., Ltd.
+8	141	203	r	サウンドディレクター	Sound Director
+8	141	248	l	湯川 強	Tsuyoshi Yukawa
+8	179	203	r	コンポーズ	Composition
+8	179	248	l	川越 康弘	Yasuhiro Kawagoe
+8	217	203	r	サウンドエフェクト	Sound Effects
+8	217	248	l	蛭子 一郎	Ichiro Ebisu
+9	144	222	r	コンテンツ制作協力	Content Production Support
+9	144	260	l	株式会社 クアッドアロー	QuadArrow Co., Ltd.
+9	164	260	l	株式会社 MUTAN	MUTAN Co., Ltd.
+10	125	168	r	Special Thanks	Special Thanks
+10	125	228	l	株式会社 ウィッチクラフト	Witch Craft Co., Ltd.
+10	145	228	l	金子 彰史	Akifumi Kaneko
+10	165	228	l	國本 豊	Yutaka Kunimoto
+10	203	228	l	株式会社 ノイジークローク	noisycroak Co., Ltd.
+10	223	228	l	坂本 英城	Hideki Sakamoto
+11	136	212	r	制作プロデューサー	Content Producer
+11	136	262	l	亀谷 恒治	Tsuneharu Kamegai
+11	193	212	r	総監督	Chief Director
+11	193	262	l	恵比寿 仁志	Hitoshi Ebisu
+12	132	190	r	コンテンツ制作	Content Production
+12	132	234	l	有限会社 ガイズウェア	Guyzware Co., Ltd.
+12	190	190	r	監修	Supervision
+12	190	234	l	なのはA's PROJECT	NANOHA A's PROJECT
+13	69	114	r	協力	Cooperation
+13	69	132	l	有限会社 グッドスマイルカンパニー	Good Smile Company
+13	95	132	l	株式会社 広美	Hiromi Co., Ltd.
+13	121	132	l	株式会社 学研パブリッシング	Gakken Publishing Co., Ltd.
+13	138	144	l	メガミマガジン編集部	Megami Magazine Editorial Department
+13	164	132	l	株式会社 角川書店	Kadokawa Shoten Co., Ltd.
+13	181	144	l	コンプティーク編集部	Comptiq Editorial Department
+13	208	132	l	株式会社 ソニー・コンピュータエンタテインメント	Sony Computer Entertainment Inc.
+13	234	132	l	クレスコモーションデザイン	Cresco Motion Design
+14	115	240	c	株式会社バンダイナムコゲームス 製作スタッフ	NAMCO BANDAI Games Inc. Production Staff
+14	173	236	r	クオリティー管理統括	Quality Management Supervisor
+14	173	262	l	深谷 泰宏	Yasuhiro Fukaya
+14	211	236	r	クオリティチェック	Quality Assurance
+14	211	262	l	菊田 政仁	Masahito Kikuta
+15	118	150	r	CSプロモーション部	CS Promotion
+15	138	150	r		Department
+15	118	176	l	渡邉 浩孝	Hirotaka Watanabe
+15	118	312	l	田中 快	Kai Tanaka
+15	138	176	l	関 良子	Ryoko Seki
+15	138	312	l	北山 めぐみ	Megumi Kitayama
+15	191	150	r	CS第二プロダクション	CS Production 2
+15	191	176	l	新藤 貴行	Takayuki Shindo
+15	211	176	l	稲垣 浩文	Hirofumi Inagaki
+15	231	176	l	田中 文啓	Fumihiro Tanaka
+16	151	226	r	プロデューサー	Producer
+16	151	273	l	富澤 祐介	Yusuke Tomizawa
+17	149	238	r	統括プロデューサー	Chief Producer
+17	149	280	l	長田 隆一	Ryuichi Osada
+18	151	212	r	エグゼクティブプロデューサー	Executive Producer
+18	151	260	l	鵜之澤 伸	Shin Unozawa
+19	130	126	l	Produced by	Produced by
+19	150	126	l	株式会社 バンダイナムコゲームス	NAMCO BANDAI Games Inc.

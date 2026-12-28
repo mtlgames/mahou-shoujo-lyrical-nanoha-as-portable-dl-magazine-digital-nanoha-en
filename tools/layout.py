@@ -16,6 +16,8 @@ ADVANCE = dict(zip(map(chr, range(32, 127)), (
     784, 768, 512, 768, 576, 720, 784, 1072, 784, 784, 736, 432, 432, 432, 784,
 ), strict=True))
 del ADVANCE["_"]
+# Symbols the original text uses, allowed in the English at the full 18 px em (an upper bound, not measured).
+WIDE = dict.fromkeys("☆♪™®©", 1152)
 
 
 def width(s):
@@ -45,6 +47,8 @@ def group(row):
             return "copyright"
         if i == 21:
             return "heading"
+        if i in (22, 23, 50, 51, 55, 56, 85, 86):
+            return "guide_item"
         if i == 43:
             return "install"
         if i in (102, 103, 105, 106):
@@ -62,12 +66,14 @@ def expand(text, issue, second):
     return text.replace("%d", "6").replace("%s", issue, 1).replace("%s", second)
 
 
-def display(rows, values, *, original=False):
-    """Join split messages and account for runtime substitutions before measuring."""
+def display(rows, values, *, original=False, only=None):
+    """Join split messages and account for runtime substitutions before measuring. only: a set of ids to yield."""
     issues = [values[r["id"]] for r in rows if group(r) == "issue"]
     issue = max(issues, key=width)
     for row in rows:
         key = row["id"]
+        if only is not None and key not in only:
+            continue
         text = expand(values[key], issue, issue)
         if "dup" in row:
             left = row["dup"]
@@ -81,28 +87,31 @@ def display(rows, values, *, original=False):
         yield row, text
 
 
+def measure_row(row, text, *, original=False):
+    """The lines of one displayed message, or ValueError when it breaks its box."""
+    key, g = row["id"], group(row)
+    parts = lines(text)
+    if g in METADATA:
+        size = len(text.encode("utf8"))
+    else:
+        # "・" stays Japanese (script/keep_jp.txt).
+        if not original and text != row["jp"] and any(c not in ADVANCE and c not in WIDE for part in parts for c in part):
+            raise ValueError(f"{key}: unmeasured glyph in {text!r}")
+        size = max(map(width, parts))
+        if g == "dialog":
+            # A paragraph adds six pixels on top of the 18 px line advance.
+            if 3 * (len(parts) - 1) + text.count("[p]") > 26:
+                raise ValueError(f"{key}: taller than the save prompt")
+        elif g in ("choice", "install"):
+            if text.count("[p]") != row["jp"].count("[p]") or "[n]" in text:
+                raise ValueError(f"{key}: changed choice count")
+        elif len(parts) > (11 if g == "description" else 1):
+            raise ValueError(f"{key}: too many lines for {g}")
+    if size > limits()[g]:
+        raise ValueError(f"{key} in {g}: {size} > {limits()[g]} ({text})")
+    return parts
+
+
 def measure(rows, values, *, original=False):
-    budget = limits()
-    result = {}
-    for row, text in display(rows, values, original=original):
-        key, g = row["id"], group(row)
-        parts = lines(text)
-        if g in METADATA:
-            size = len(text.encode("utf8"))
-        else:
-            if not original and any(c not in ADVANCE for part in parts for c in part):
-                raise ValueError(f"{key}: unmeasured glyph in {text!r}")
-            size = max(map(width, parts))
-            if g == "dialog":
-                # A paragraph adds six pixels on top of the 18 px line advance.
-                if 3 * (len(parts) - 1) + text.count("[p]") > 26:
-                    raise ValueError(f"{key}: taller than the save prompt")
-            elif g in ("choice", "install"):
-                if text.count("[p]") != row["jp"].count("[p]") or "[n]" in text:
-                    raise ValueError(f"{key}: changed choice count")
-            elif len(parts) > (11 if g == "description" else 1):
-                raise ValueError(f"{key}: too many lines for {g}")
-        if size > budget[g]:
-            raise ValueError(f"{key} in {g}: {size} > {budget[g]} ({text})")
-        result[key] = r"\n".join(parts)
-    return result
+    return {row["id"]: r"\n".join(measure_row(row, text, original=original))
+            for row, text in display(rows, values, original=original)}

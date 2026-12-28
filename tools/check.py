@@ -21,6 +21,7 @@ def main():
     ok = True
     if any((ROOT / "tests").glob("test_*.py")):
         ok &= run("tests", py + ["-m", "unittest", "discover", "-s", "tests", "-q"])
+    ok &= run("text lint", py + ["tools/batches.py", "lint"])
     return 0 if ok else 1
 
 

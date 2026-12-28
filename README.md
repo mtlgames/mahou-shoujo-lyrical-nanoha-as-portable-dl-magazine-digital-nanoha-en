@@ -13,9 +13,9 @@ helps most.
 
 | Part | Status |
 |---|---|
-| Menus, descriptions, system and save messages | Not started |
-| Title screen, menus and help pages drawn as graphics | Not started |
-| Staff roll movie | Not started |
+| Menus, descriptions, system and save messages | Translated and reviewed, in-game testing next |
+| Title screen, menus and help pages drawn as graphics | Redrawn (the logos stay Japanese), in-game testing next |
+| Staff roll movie | Redrawn in English. Some staff names are [likely readings](docs/credits.md) |
 
 Known issues: see [Issues](../../issues).
 
@@ -24,7 +24,8 @@ Known issues: see [Issues](../../issues).
 | Path | What it is |
 |---|---|
 | `build.py` | Builds the English image from your dump. |
-| `script/` | Original text and translation fields. [Text format and coverage](docs/re/text.md). |
+| `script/` | Original text and translation fields, and the staff roll (`credits.tsv`). [Text format and coverage](docs/re/text.md). |
+| `gfx/`, `fonts/` | The redrawn images and the fonts they use. |
 | `glossary.md` | Binding names, terms and style rules. |
 | `tools/` | Python tools the build uses, and QA helpers. |
 | `tests/` | unittest suite (tests that need the dump skip when it is absent). |
@@ -36,8 +37,9 @@ Known issues: see [Issues](../../issues).
 
 ## Build your own patched image
 
-Needs Python 3.12+ and your own dump of the Japanese game. The extraction tests in the full check
-also require the matching [plain program](docs/re/program.md) in `work/re/EBOOT.ELF`.
+Needs Python 3.12+ with Pillow, NumPy, OpenCV (`opencv-python`) and `pyeboot`, ffmpeg with libx264 on the PATH, your
+own dump of the Japanese game, and the matching [plain program](docs/re/program.md) in `work/re/EBOOT.ELF`. The first
+build encodes the staff roll movie, which takes several minutes and about 3 GB of free disk space.
 
 ```sh
 git clone https://github.com/mtlgames/mahou-shoujo-lyrical-nanoha-as-portable-dl-magazine-digital-nanoha-en

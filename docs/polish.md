@@ -1,0 +1,2 @@
+- [ ] utf16_135–136 - Corrupted data or invalid license for a numbered magazine issue - “Volume” introduces a second naming convention alongside the established “Issue” terminology. Suggested EN: “The data for Issue %d is corrupted.” / “The license for Issue %d is invalid.”
+- [ ] `elf_1294b8` - Press L or Circle after rotating the PSP - Capitalization of “Button” differs from “HOME button” in `elf_128b44` - `Hold the PSP vertically with the[p]left edge of the screen down.[p]Then press the L button or[p]the Circle button.`

@@ -18,5 +18,13 @@
   A socket timeout alone never fires. Give the entire route a deadline as well.
 - emulator-qa.md — under load, even a 90-frame redraw can hit a 15-second WebSocket timeout.
   The box probe allows 120 seconds per stop and resets its overall deadline for each case.
+- graphics.md §Movies: text over a mostly still animated picture needs no hand repair. Take each covered pixel from
+  frames of the same animation phase with no text there, add the scene's slow colour change per row, then carry the
+  difference seen around the letters over them (`tools/staff.py`).
+- graphics.md §Movies: 2,888 PSP frames are 1.1 GB as arrays. Keep them in a memory-mapped file. libx264 failed with
+  "malloc of size 1500068 failed" while two copies were in memory on a shared machine.
+- graphics.md §Movies: a wrapper that ends in `tail` or `echo` hides a failed encode. Pass the exit code through.
+- graphics.md §Edit: find the repeat of a patterned background before inpainting. Both help pages repeat every 99 x 60 px.
+- translation.md §Story pass: `chapters` listed debug records as empty English. This repo's `story()` skips `status: data`.
 - pipeline.md §Width gate — `boxes.py` takes headerless rows or a commented header. It skips numeric checks
   for `px` groups. The project must measure both Japanese and English itself.

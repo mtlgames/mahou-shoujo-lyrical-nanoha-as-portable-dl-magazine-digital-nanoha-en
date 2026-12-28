@@ -18,7 +18,7 @@ disassemble, strip the 0x54-byte header and use `disasm.py --arch mips` with bas
 | 0x12a0e8 | 戻る |
 | 0x12a114 | snooze off |
 | 0x12a154 | load failed, restoring default Vinette settings |
-| 0x12a480 | middle dot separator (keep in scope for the clock marker) |
+| 0x12a480 | middle dot: joins two names read from the downloaded Japanese magazine data (code at 0x70f48), so it stays (`script/keep_jp.txt`) |
 | 0x12a844 | この設定でよろしいですか？ |
 
 The same `_` / `＿` break codes as `text.dat`. The rest of the Japanese (`生成`, `解放`, `IDが一致しません`, ...) reads as
