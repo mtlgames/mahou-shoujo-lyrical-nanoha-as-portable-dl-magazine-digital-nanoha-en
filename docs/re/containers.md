@@ -19,7 +19,11 @@ strings about `Vol.%d` data being broken or unlicensed point the same way).
 
 `tools/gpda.py` has the layout and the reader/writer. Archives nest up to three deep. Members sit on 0x800 boundaries.
 Most graphics (`.gim`, `.gim.gz`) and the `text.dat` members are gzip streams; the header bytes are always
-`1f8b 0800 00000000 02 0b`.
+`1f8b 0800 00000000 02 0b`. Of the 177 leaves, 100 use gzip. On this machine Python 3.14's zlib-ng
+produces different deflate bytes for 75 of them. `gpda.rebuild_plain` keeps the original stream when the
+unpacked bytes match, so a translation patch only needs new streams for edits. `tests/test_identity.py`
+checks the header, trailer and decoded contents of each fresh compression and compares the repacked disc
+with the dump byte for byte.
 
 ## seekmap.dat (used by the game: verified)
 
@@ -31,8 +35,10 @@ itself with its total size.
 **The game loads by this map** (verified: emulator, scratch builds). Growing `block.dat/game.dat/ball0.gim`, which
 shifts every later member, and mirroring `title.dat/menu01.gim` without touching the map: the save prompt shows, then
 the screen stays black after it. The same build with every line's offset and size rewritten in `seekmap.dat` shows the
-main menu with the mirrored label. So **every build that changes `resource.dat` must rewrite the map** (phase 3/7:
-put it in `gpda.py` with a test).
+main menu with the mirrored label. **Every build that changes `resource.dat` must rewrite the map.**
+`build.archives` runs `gpda.seekmap` after packing resources. It checks names and indentation against the
+archive tree in directory order and rewrites just the offsets and sizes. `tests/test_recon.py` checks all
+139 rows against the archive both before and after growing a nested member.
 
 The hash column was left as it was for the changed member and the game accepted it (verified for `ball0.gim` and
 `menu01.gim` as far as the main menu). What it covers is unknown: CRC-32 of the stored bytes, of the gunzipped bytes

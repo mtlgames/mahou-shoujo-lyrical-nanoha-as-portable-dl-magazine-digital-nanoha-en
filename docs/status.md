@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 3. Identity build is next. Setup (0), recon (1) and the debug tool (2) passed on 2026-12-29.
+- **Phase:** 4. Extract is next. Phases 0 through 3 passed on 2026-12-29.
 - **Done:**
   - Repo wired: check, pre-commit hook, `rom.sha1`, PPSSPP headless (qa-4) and window build (v2.0.2). Smoke route
     `tools/routes/boot.txt`: cold boot -> main menu.
@@ -11,10 +11,12 @@ Updated at the end of every session. Keep it to what the next session needs; his
     found (web search).
   - Debug tool `tools/debug/warp.py`: 18 scenes from a cold boot (`scenes.tsv`), and `view` for any `text.dat` line in
     the dialog or menu-description box. `view` needs states newer than the build: run `regen` first.
-- **Next (phase 3):** identity test (unpack and repack with no edits is byte-identical), covering `first.dat`,
-  `resource.dat`, the gzip members and the ISO. `tests/test_gpda.py` already rebuilds both archives.
+  - Identity build: `python -X utf8 tests/test_identity.py` repacks all 18 ISO files and compares the full image.
+    `build.archives(first_edits, resource_edits)` takes unpacked bytes by leaf path and regenerates `seekmap.dat`.
+    Unchanged gzip streams keep their original encoding. The test also checks fresh compression of all 100 streams.
+- **Next (phase 4):** extract the text to `script/` and test byte-for-byte encoding round trips and range coverage.
+  Start with `docs/re/text.md` and `docs/re/program.md`.
 - **Later:**
-  - Phase 3/7: `seekmap.dat` rewrite in `tools/gpda.py` with a test.
   - Phase 5: a line of about 75 ASCII characters crashes the game (`docs/re/text.md`); find the limit first.
   - Phase 7/8: a changed EBOOT moves the code addresses in `warp.py` (`GATES`, `SET_STATE`) and `scenes.tsv` only if
     code is added or removed; in-place string edits don't.

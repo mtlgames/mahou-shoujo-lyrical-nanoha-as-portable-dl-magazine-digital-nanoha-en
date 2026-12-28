@@ -9,3 +9,5 @@
 - platform-psp.md: PPSSPPHeadless sends no WebSocket `log` event for a `log: true`, `enabled: false` breakpoint; use a
   stopping one.
 - emulator-qa.md: `gpda.walk` paths can end in NULs, which `print` hides: match member names with `in`, not `endswith`.
+- pipeline.md §Identity: Python 3.14 on Windows can use zlib-ng. Even at level 9 with matching gzip headers,
+  deflate bytes can differ. Keep the stored stream for unchanged data and test fresh compression separately.

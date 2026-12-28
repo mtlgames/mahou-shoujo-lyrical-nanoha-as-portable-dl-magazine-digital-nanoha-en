@@ -92,6 +92,38 @@ def zip_(plain, limit=None):
     return out
 
 
+def rebuild_plain(data, changes):
+    """Rebuild with unpacked leaf bytes, preserving the disc's gzip encoding for unchanged content."""
+    stored = dict(walk(data))
+    replacements = {}
+    for path, plain in changes.items():
+        original = stored[path]
+        if original.startswith(b"\x1f\x8b"):
+            replacements[path] = original if plain == unzip(original) else zip_(plain)
+        else:
+            replacements[path] = plain
+    return rebuild(data, replacements)
+
+
+def _layout(data, name=b"resource.dat", base=0, depth=0):
+    """The map lists each container before its children, with offsets from the start of resource.dat."""
+    yield b"\t" * depth + name, base, len(data)
+    if data.startswith(b"GPDA"):
+        for child, off, size in members(data):
+            yield from _layout(data[off:off + size], child, base + off, depth + 1)
+
+
+def seekmap(template, resource):
+    """Rewrite the unpacked map for a rebuilt resource.dat. Preserve hashes, flags and line endings."""
+    out = bytearray()
+    for line, (name, off, size) in zip(template.splitlines(keepends=True), _layout(resource), strict=True):
+        label, _, _, tail = line.split(b" ", 3)
+        if label != name:
+            raise ValueError(f"seekmap.dat: expected {name!r}, found {label!r}")
+        out += b"%s %d %d %s" % (name, off, size, tail)
+    return bytes(out)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=["list", "x"])

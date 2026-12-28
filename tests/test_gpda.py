@@ -1,4 +1,4 @@
-"""GPDA archives rebuild byte-identical with no edits, and gzip members survive a round trip."""
+"""GPDA archive rebuilds and seek-map validation."""
 import sys
 import unittest
 from pathlib import Path
@@ -16,11 +16,15 @@ class Gpda(unittest.TestCase):
             data = disc.read(name)
             self.assertEqual(gpda.rebuild(data, {}), data, name)
 
-    def test_gzip(self):
-        for name in (disc.FIRST, disc.RESOURCE):
-            for path, blob in gpda.walk(disc.read(name)):
-                if blob[:2] == b"\x1f\x8b":
-                    self.assertEqual(gpda.unzip(gpda.zip_(gpda.unzip(blob))), gpda.unzip(blob), path)
+
+class Seekmap(unittest.TestCase):
+    def test_mismatched_template(self):
+        resource = gpda.pack([(b"file", b"contents")])
+        root = b"resource.dat 0 4096 123 0 1 \r\n"
+        child = b"\tfile 2048 8 456 \r\n"
+        for template in (root, root + child + child, root + child.lstrip()):
+            with self.subTest(template=template), self.assertRaises(ValueError):
+                gpda.seekmap(template, resource)
 
 
 if __name__ == "__main__":

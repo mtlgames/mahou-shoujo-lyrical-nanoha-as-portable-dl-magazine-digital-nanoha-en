@@ -1,10 +1,12 @@
 """The facts in docs/re/ that later phases build on, checked against the dump."""
+import random
 import sys
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT))
+import build  # noqa: E402
 import disc  # noqa: E402
 import gpda  # noqa: E402
 
@@ -20,7 +22,18 @@ class Recon(unittest.TestCase):
             self.assertTrue((ROOT / "docs/re" / f"{name}.md").is_file(), name)
 
     def test_seekmap_is_the_layout_of_resource_dat(self):
-        res = disc.read(disc.RESOURCE)
+        self.check_map(leaves(disc.FIRST)["seekmap.dat"], disc.read(disc.RESOURCE))
+
+    def test_seekmap_tracks_growth(self):
+        path = "block.dat/game.dat/ball0.gim"
+        changed = random.Random(0).randbytes(4096)  # incompressible, forces later archives to move
+        rebuilt = build.archives({}, {path: changed})
+        res = rebuilt[disc.RESOURCE]
+        self.assertGreater(len(res), len(disc.read(disc.RESOURCE)))
+        self.assertEqual(gpda.unzip(dict(gpda.walk(res))[path]), changed)
+        self.check_map(dict(gpda.walk(rebuilt[disc.FIRST]))["seekmap.dat"], res)
+
+    def check_map(self, stored_map, res):
         where = {}
 
         def index(data, base, prefix):
@@ -31,7 +44,7 @@ class Recon(unittest.TestCase):
                     index(data[off:off + size], base + off, path + "/")
 
         index(res, 0, "")
-        rows = [r for r in gpda.unzip(leaves(disc.FIRST)["seekmap.dat"]).decode("ascii").split("\n") if r.strip()]
+        rows = gpda.unzip(stored_map).decode("ascii").splitlines()
         self.assertEqual(rows[0].split()[:3], ["resource.dat", "0", str(len(res))])
         stack, seen = [], set()
         for row in rows[1:]:
