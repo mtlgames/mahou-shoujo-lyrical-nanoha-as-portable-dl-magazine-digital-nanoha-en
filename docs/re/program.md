@@ -9,7 +9,7 @@ disassemble, strip the 0x54-byte header and use `disasm.py --arch mips` with bas
 | Offset | Content |
 |---|---|
 | 0x128b44 | character data missing, press HOME |
-| 0x128e40, 0x128e54 | `%sの読み込みに失敗`, NPDRM module load failure |
+| 0x128e40, 0x128e54 | module load failures (verified diagnostics, see below) |
 | 0x129348.. | seven magazine issue names `【デジタルなのは　準備号】`..第六号, repeated in 5 places (0x129348, 0x129574, 0x1297c8, 0x129b9c, 0x129e30) |
 | 0x129428.. | `%sの_読み込みに失敗しました` and variants, `本機能をお楽しみいただくには、_別途マガジンデータが必要です` |
 | 0x1294b8 | hold the PSP vertically, then press L or Circle (Bind Breaker) |
@@ -17,11 +17,31 @@ disassemble, strip the 0x54-byte header and use `disasm.py --arch mips` with bas
 | 0x129f30.. | Vinette settings could not be loaded |
 | 0x12a0e8 | 戻る |
 | 0x12a114 | snooze off |
+| 0x12a154 | load failed, restoring default Vinette settings |
+| 0x12a480 | middle dot separator (keep in scope for the clock marker) |
 | 0x12a844 | この設定でよろしいですか？ |
 
 The same `_` / `＿` break codes as `text.dat`. The rest of the Japanese (`生成`, `解放`, `IDが一致しません`, ...) reads as
 debug logging. UTF-8 and UTF-16 scans found no other sentences. No `text.dat`, `seekmap` or member names appear in the
 program, so it reaches archive members by index or through the table it loads.
+
+## Extraction checks
+
+`tools/extract.py` reads the original plain ELF in `work/re/EBOOT.ELF`. Keep this file outside Git.
+Its SHA-256 is `00eebaa4ed3836c3ef890e9259b02b27055c627cf22f4eec7f8382b9014eea01`.
+`tests/test_extract.py` checks these Shift-JIS pools in addition to checking the original ISO.
+
+- File range [0x128b44, 0x12a8d0) has 54 possible display strings, six strings made of break codes and
+  16 diagnostic lines. The two module errors at 0x128e40 and 0x128e54 go to vaddr 0x35878, as does the
+  StartCheckSize retry log. Verified by disassembly at 0x48c20, 0x48c80 and 0x66630. The callee saves
+  argument registers and returns zero without using the message. Other log classifications are based
+  on the diagnostic wording and trailing LF.
+- [0x1308b4, 0x130dcc) has 27 more diagnostic lines tagged `[WAR]` or `[ERR]`. The float before
+  0x130cd4 ends in 0x3f. It does not belong to the message. Only the application pool is for markers.
+- Verified from the ELF relocations and the five seven-pointer arrays. Addresses in the arrays are
+  file offsets minus 0x54. Every application string starts at a direct target or a matching relocated
+  low halfword. No direct pointer or relocated low halfword matches an interior byte of those slots.
+  This does not establish which messages the player can reach.
 
 ## Screens and magazine data (verified in the emulator by `tools/debug/warp.py`)
 

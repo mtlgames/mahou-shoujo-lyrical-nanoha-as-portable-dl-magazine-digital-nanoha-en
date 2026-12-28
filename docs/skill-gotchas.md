@@ -8,6 +8,7 @@
   to read registers at an exec breakpoint on the screen-state setter, so each scene is proven without a RAM address.
 - platform-psp.md: PPSSPPHeadless sends no WebSocket `log` event for a `log: true`, `enabled: false` breakpoint; use a
   stopping one.
-- emulator-qa.md: `gpda.walk` paths can end in NULs, which `print` hides: match member names with `in`, not `endswith`.
+- platform-psp.md: inspect GPDA member names with `repr`. Both `text.dat` paths end in an ASCII space (0x20).
+- pipeline.md §Extract: a NUL-delimited scan missed three Shift-JIS messages after binary data ending in 0xff.
 - pipeline.md §Identity: Python 3.14 on Windows can use zlib-ng. Even at level 9 with matching gzip headers,
   deflate bytes can differ. Keep the stored stream for unchanged data and test fresh compression separately.

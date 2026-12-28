@@ -1,0 +1,1032 @@
+[
+ {
+  "id": "elf_128b44",
+  "offset": 1215300,
+  "jp": "キャラクターデータが存在しません[n]HOMEボタンを押してアプリを終了してください。",
+  "en": "",
+  "max": 79,
+  "box": "dialog",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_128ba8",
+  "offset": 1215400,
+  "jp": "[p][n]",
+  "en": "",
+  "max": 3,
+  "box": "data",
+  "status": "data",
+  "notes": "Break delimiters. Keep unchanged."
+ },
+ {
+  "id": "elf_128d78",
+  "offset": 1215864,
+  "jp": "[p]",
+  "en": "",
+  "max": 3,
+  "box": "data",
+  "status": "data",
+  "notes": "Break delimiters. Keep unchanged."
+ },
+ {
+  "id": "elf_128d7c",
+  "offset": 1215868,
+  "jp": "[p][n]",
+  "en": "",
+  "max": 3,
+  "box": "data",
+  "status": "data",
+  "notes": "Break delimiters. Keep unchanged."
+ },
+ {
+  "id": "elf_128e40",
+  "offset": 1216064,
+  "jp": "%sの読み込みに失敗[lf]",
+  "en": "",
+  "max": 19,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_128e54",
+  "offset": 1216084,
+  "jp": "NPDRMモジュールの読み込みに失敗[lf]",
+  "en": "",
+  "max": 35,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_129348",
+  "offset": 1217352,
+  "jp": "【デジタルなのは　準備号】",
+  "en": "",
+  "max": 27,
+  "box": "issue",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_129364",
+  "offset": 1217380,
+  "jp": "【デジタルなのは　第一号】",
+  "en": "",
+  "max": 27,
+  "box": "issue",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_129380",
+  "offset": 1217408,
+  "jp": "【デジタルなのは　第二号】",
+  "en": "",
+  "max": 27,
+  "box": "issue",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_12939c",
+  "offset": 1217436,
+  "jp": "【デジタルなのは　第三号】",
+  "en": "",
+  "max": 27,
+  "box": "issue",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_1293b8",
+  "offset": 1217464,
+  "jp": "【デジタルなのは　第四号】",
+  "en": "",
+  "max": 27,
+  "box": "issue",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_1293d4",
+  "offset": 1217492,
+  "jp": "【デジタルなのは　第五号】",
+  "en": "",
+  "max": 27,
+  "box": "issue",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_1293f0",
+  "offset": 1217520,
+  "jp": "【デジタルなのは　第六号】",
+  "en": "",
+  "max": 27,
+  "box": "issue",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_129428",
+  "offset": 1217576,
+  "jp": "%sの[n]読み込みに失敗しました",
+  "en": "",
+  "max": 27,
+  "box": "dialog",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_1294b8",
+  "offset": 1217720,
+  "jp": "画面向かって左を下にして[p]縦持ちに持ち替えてください。[p]持ち替えましたら、Lボタンか○ボタンを[p]押してください。",
+  "en": "",
+  "max": 111,
+  "box": "dialog",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_129574",
+  "offset": 1217908,
+  "jp": "【デジタルなのは　準備号】",
+  "en": "",
+  "max": 27,
+  "box": "issue",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_129590",
+  "offset": 1217936,
+  "jp": "【デジタルなのは　第一号】",
+  "en": "",
+  "max": 27,
+  "box": "issue",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_1295ac",
+  "offset": 1217964,
+  "jp": "【デジタルなのは　第二号】",
+  "en": "",
+  "max": 27,
+  "box": "issue",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_1295c8",
+  "offset": 1217992,
+  "jp": "【デジタルなのは　第三号】",
+  "en": "",
+  "max": 27,
+  "box": "issue",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_1295e4",
+  "offset": 1218020,
+  "jp": "【デジタルなのは　第四号】",
+  "en": "",
+  "max": 27,
+  "box": "issue",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_129600",
+  "offset": 1218048,
+  "jp": "【デジタルなのは　第五号】",
+  "en": "",
+  "max": 27,
+  "box": "issue",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_12961c",
+  "offset": 1218076,
+  "jp": "【デジタルなのは　第六号】",
+  "en": "",
+  "max": 27,
+  "box": "issue",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_129654",
+  "offset": 1218132,
+  "jp": "%sの[n]読み込みに失敗しました",
+  "en": "",
+  "max": 27,
+  "box": "dialog",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_129674",
+  "offset": 1218164,
+  "jp": "本機能をお楽しみいただくには、[n]別途マガジンデータが必要です",
+  "en": "",
+  "max": 59,
+  "box": "dialog",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_1297c8",
+  "offset": 1218504,
+  "jp": "【デジタルなのは　準備号】",
+  "en": "",
+  "max": 27,
+  "box": "issue",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_1297e4",
+  "offset": 1218532,
+  "jp": "【デジタルなのは　第一号】",
+  "en": "",
+  "max": 27,
+  "box": "issue",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_129800",
+  "offset": 1218560,
+  "jp": "【デジタルなのは　第二号】",
+  "en": "",
+  "max": 27,
+  "box": "issue",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_12981c",
+  "offset": 1218588,
+  "jp": "【デジタルなのは　第三号】",
+  "en": "",
+  "max": 27,
+  "box": "issue",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_129838",
+  "offset": 1218616,
+  "jp": "【デジタルなのは　第四号】",
+  "en": "",
+  "max": 27,
+  "box": "issue",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_129854",
+  "offset": 1218644,
+  "jp": "【デジタルなのは　第五号】",
+  "en": "",
+  "max": 27,
+  "box": "issue",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_129870",
+  "offset": 1218672,
+  "jp": "【デジタルなのは　第六号】",
+  "en": "",
+  "max": 27,
+  "box": "issue",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_1298a8",
+  "offset": 1218728,
+  "jp": "%sの[n]読み込みに失敗しました",
+  "en": "",
+  "max": 27,
+  "box": "dialog",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_1298c8",
+  "offset": 1218760,
+  "jp": "本機能をお楽しみいただくには、[n]別途マガジンデータが必要です",
+  "en": "",
+  "max": 59,
+  "box": "dialog",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_1299d8",
+  "offset": 1219032,
+  "jp": "[p][n]",
+  "en": "",
+  "max": 3,
+  "box": "data",
+  "status": "data",
+  "notes": "Break delimiters. Keep unchanged."
+ },
+ {
+  "id": "elf_129ad4",
+  "offset": 1219284,
+  "jp": "StartCheckSizeのやり直し[lf]",
+  "en": "",
+  "max": 27,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_129af4",
+  "offset": 1219316,
+  "jp": "StartDeleteのやり直し[lf]",
+  "en": "",
+  "max": 23,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_129b0c",
+  "offset": 1219340,
+  "jp": "StartCreateのやり直し[lf]",
+  "en": "",
+  "max": 23,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_129b24",
+  "offset": 1219364,
+  "jp": "StartDeleteThisのやり直し[lf]",
+  "en": "",
+  "max": 27,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_129b9c",
+  "offset": 1219484,
+  "jp": "【デジタルなのは　準備号】",
+  "en": "",
+  "max": 27,
+  "box": "issue",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_129bb8",
+  "offset": 1219512,
+  "jp": "【デジタルなのは　第一号】",
+  "en": "",
+  "max": 27,
+  "box": "issue",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_129bd4",
+  "offset": 1219540,
+  "jp": "【デジタルなのは　第二号】",
+  "en": "",
+  "max": 27,
+  "box": "issue",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_129bf0",
+  "offset": 1219568,
+  "jp": "【デジタルなのは　第三号】",
+  "en": "",
+  "max": 27,
+  "box": "issue",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_129c0c",
+  "offset": 1219596,
+  "jp": "【デジタルなのは　第四号】",
+  "en": "",
+  "max": 27,
+  "box": "issue",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_129c28",
+  "offset": 1219624,
+  "jp": "【デジタルなのは　第五号】",
+  "en": "",
+  "max": 27,
+  "box": "issue",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_129c44",
+  "offset": 1219652,
+  "jp": "【デジタルなのは　第六号】",
+  "en": "",
+  "max": 27,
+  "box": "issue",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_129c7c",
+  "offset": 1219708,
+  "jp": "%sの[n]読み込みに失敗しました",
+  "en": "",
+  "max": 27,
+  "box": "dialog",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_129c9c",
+  "offset": 1219740,
+  "jp": "本機能をお楽しみいただくには、[n]別途マガジンデータが必要です",
+  "en": "",
+  "max": 59,
+  "box": "dialog",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_129d74",
+  "offset": 1219956,
+  "jp": "%sの[n]%sが存在しません",
+  "en": "",
+  "max": 23,
+  "box": "dialog",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_129ddc",
+  "offset": 1220060,
+  "jp": "[p][n]",
+  "en": "",
+  "max": 3,
+  "box": "data",
+  "status": "data",
+  "notes": "Break delimiters. Keep unchanged."
+ },
+ {
+  "id": "elf_129e30",
+  "offset": 1220144,
+  "jp": "【デジタルなのは　準備号】",
+  "en": "",
+  "max": 27,
+  "box": "issue",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_129e4c",
+  "offset": 1220172,
+  "jp": "【デジタルなのは　第一号】",
+  "en": "",
+  "max": 27,
+  "box": "issue",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_129e68",
+  "offset": 1220200,
+  "jp": "【デジタルなのは　第二号】",
+  "en": "",
+  "max": 27,
+  "box": "issue",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_129e84",
+  "offset": 1220228,
+  "jp": "【デジタルなのは　第三号】",
+  "en": "",
+  "max": 27,
+  "box": "issue",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_129ea0",
+  "offset": 1220256,
+  "jp": "【デジタルなのは　第四号】",
+  "en": "",
+  "max": 27,
+  "box": "issue",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_129ebc",
+  "offset": 1220284,
+  "jp": "【デジタルなのは　第五号】",
+  "en": "",
+  "max": 27,
+  "box": "issue",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_129ed8",
+  "offset": 1220312,
+  "jp": "【デジタルなのは　第六号】",
+  "en": "",
+  "max": 27,
+  "box": "issue",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_129f10",
+  "offset": 1220368,
+  "jp": "%sの[n]読み込みに失敗しました",
+  "en": "",
+  "max": 27,
+  "box": "dialog",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_129f30",
+  "offset": 1220400,
+  "jp": "データを読み込めませんでした[n]ヴィネット設定をデフォルトにします",
+  "en": "",
+  "max": 63,
+  "box": "dialog",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_129f74",
+  "offset": 1220468,
+  "jp": "本機能をお楽しみいただくには、[n]別途マガジンデータが必要です",
+  "en": "",
+  "max": 59,
+  "box": "dialog",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_129fb4",
+  "offset": 1220532,
+  "jp": "データ読み込みに失敗しました[n]ヴィネットを終了します",
+  "en": "",
+  "max": 51,
+  "box": "dialog",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_12a0e8",
+  "offset": 1220840,
+  "jp": "戻る",
+  "en": "",
+  "max": 7,
+  "box": "guide",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_12a114",
+  "offset": 1220884,
+  "jp": "スヌーズをOFFにします",
+  "en": "",
+  "max": 23,
+  "box": "dialog",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_12a154",
+  "offset": 1220948,
+  "jp": "%sの[n]読み込みに失敗しました[n]ヴィネット設定をデフォルトにします",
+  "en": "",
+  "max": 63,
+  "box": "dialog",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_12a480",
+  "offset": 1221760,
+  "jp": "・",
+  "en": "",
+  "max": 3,
+  "box": "clock",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_12a4fc",
+  "offset": 1221884,
+  "jp": "メインボイス生成[lf]",
+  "en": "",
+  "max": 19,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_12a510",
+  "offset": 1221904,
+  "jp": "ドラマボイス0生成[lf]",
+  "en": "",
+  "max": 19,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_12a618",
+  "offset": 1222168,
+  "jp": "ドラマボイス1生成[lf]",
+  "en": "",
+  "max": 19,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_12a64c",
+  "offset": 1222220,
+  "jp": "メインキャラ衣装チェンジ[lf]",
+  "en": "",
+  "max": 27,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_12a67c",
+  "offset": 1222268,
+  "jp": "サブキャラ衣装チェンジ[lf]",
+  "en": "",
+  "max": 23,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_12a6bc",
+  "offset": 1222332,
+  "jp": "シーン生成[lf]",
+  "en": "",
+  "max": 11,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_12a6e8",
+  "offset": 1222376,
+  "jp": "メインボイス番解放[lf]",
+  "en": "",
+  "max": 19,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_12a6fc",
+  "offset": 1222396,
+  "jp": "ドラマボイス%d番解放[lf]",
+  "en": "",
+  "max": 23,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_12a714",
+  "offset": 1222420,
+  "jp": "ユニオン解放[lf]",
+  "en": "",
+  "max": 15,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_12a724",
+  "offset": 1222436,
+  "jp": "シーン解放[lf]",
+  "en": "",
+  "max": 11,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_12a844",
+  "offset": 1222724,
+  "jp": "この設定でよろしいですか？",
+  "en": "",
+  "max": 27,
+  "box": "dialog",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "elf_12a8cc",
+  "offset": 1222860,
+  "jp": "[p]",
+  "en": "",
+  "max": 3,
+  "box": "data",
+  "status": "data",
+  "notes": "Break delimiters. Keep unchanged."
+ },
+ {
+  "id": "elf_1308b4",
+  "offset": 1247412,
+  "jp": "[WAR]ﾌｧｲﾙIDが一致しません : %c%c%c%c != %c%c%c%c[lf]",
+  "en": "",
+  "max": 51,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_1308e8",
+  "offset": 1247464,
+  "jp": "[WAR]ﾌｧｲﾙﾊﾞｰｼﾞｮﾝが一致しません : %d-%d-%d-%d != %d-%d-%d-%d[lf]",
+  "en": "",
+  "max": 63,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_130928",
+  "offset": 1247528,
+  "jp": "[WAR]ﾁｪｯｸｻﾑが一致しません : %08X != %08X[lf]",
+  "en": "",
+  "max": 43,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_13096c",
+  "offset": 1247596,
+  "jp": "[WAR]ﾌｧｲﾙﾊﾞｰｼﾞｮﾝが一致しません : %d-%d-%d-%d != %d-%d-%d-%d[lf]",
+  "en": "",
+  "max": 63,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_1309c8",
+  "offset": 1247688,
+  "jp": "[WAR]ﾓﾃﾞﾙｲﾒｰｼﾞ(%s)が存在しません[lf]",
+  "en": "",
+  "max": 35,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_1309ec",
+  "offset": 1247724,
+  "jp": "[WAR]ﾓﾃﾞﾙｲﾒｰｼﾞ(%s)の作成に失敗しました[lf]",
+  "en": "",
+  "max": 39,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_130a14",
+  "offset": 1247764,
+  "jp": "[WAR]ﾓﾃﾞﾙ(%s)の作成に失敗しました[lf]",
+  "en": "",
+  "max": 35,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_130a38",
+  "offset": 1247800,
+  "jp": "[WAR]ﾃｸｽﾁｬｲﾒｰｼﾞ(%s)が存在しません[lf]",
+  "en": "",
+  "max": 35,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_130a5c",
+  "offset": 1247836,
+  "jp": "[WAR]ﾃｸｽﾁｬ(%s)の作成に失敗しました[lf]",
+  "en": "",
+  "max": 35,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_130a80",
+  "offset": 1247872,
+  "jp": "[WAR]ｽｹﾙﾄﾝｲﾒｰｼﾞ(%s)が存在しません[lf]",
+  "en": "",
+  "max": 35,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_130aa4",
+  "offset": 1247908,
+  "jp": "[WAR]ｽｹﾙﾄﾝｲﾒｰｼﾞ(%s)の作成に失敗しました[lf]",
+  "en": "",
+  "max": 43,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_130ad0",
+  "offset": 1247952,
+  "jp": "[WAR]ｽｹﾙﾄﾝ(%s)の作成に失敗しました[lf]",
+  "en": "",
+  "max": 35,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_130af4",
+  "offset": 1247988,
+  "jp": "[WAR]ﾓｰｼｮﾝｲﾒｰｼﾞ(%s)が存在しません[lf]",
+  "en": "",
+  "max": 35,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_130b18",
+  "offset": 1248024,
+  "jp": "[WAR]ﾓｰｼｮﾝ(%s)の作成に失敗しました[lf]",
+  "en": "",
+  "max": 35,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_130b54",
+  "offset": 1248084,
+  "jp": "[WAR]ﾎﾞｰﾝが最大(%d)に達しています。[lf]",
+  "en": "",
+  "max": 39,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_130b7c",
+  "offset": 1248124,
+  "jp": "[WAR]ﾓｰｼｮﾝが最大(%d)に達しています。[lf]",
+  "en": "",
+  "max": 39,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_130ba4",
+  "offset": 1248164,
+  "jp": "[WAR]ﾓｰｼｮﾝﾜｰｸが最大(%d)に達しています。[lf]",
+  "en": "",
+  "max": 43,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_130bd0",
+  "offset": 1248208,
+  "jp": "[WAR]ｽｹﾙﾄﾝｲﾒｰｼﾞが最大(%d)に達しています。[lf]",
+  "en": "",
+  "max": 43,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_130bfc",
+  "offset": 1248252,
+  "jp": "[WAR]ｽｹﾙﾄﾝﾜｰｸが最大(%d)に達しています。[lf]",
+  "en": "",
+  "max": 43,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_130c28",
+  "offset": 1248296,
+  "jp": "[WAR]ｽｹﾙﾄﾝが最大(%d)に達しています。[lf]",
+  "en": "",
+  "max": 39,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_130c50",
+  "offset": 1248336,
+  "jp": "[WAR]ｽｹﾙﾄﾝﾜｰｸが最大(%d)に達しています。[lf]",
+  "en": "",
+  "max": 43,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_130cd4",
+  "offset": 1248468,
+  "jp": "[ERR]ﾃｸｽﾁｬｲﾒｰｼﾞの読み込みに失敗しました。[lf]",
+  "en": "",
+  "max": 43,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_130d00",
+  "offset": 1248512,
+  "jp": "[WAR]ﾃｸｽﾁｬが最大(%d)に達しています。[lf]",
+  "en": "",
+  "max": 39,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_130d28",
+  "offset": 1248552,
+  "jp": "[WAR]ﾓﾃﾞﾙｲﾒｰｼﾞが最大(%d)に達しています。[lf]",
+  "en": "",
+  "max": 43,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_130d54",
+  "offset": 1248596,
+  "jp": "[WAR]ﾓﾃﾞﾙﾜｰｸが最大(%d)に達しています。[lf]",
+  "en": "",
+  "max": 39,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_130d7c",
+  "offset": 1248636,
+  "jp": "[WAR]ﾓﾃﾞﾙが最大(%d)に達しています。[lf]",
+  "en": "",
+  "max": 39,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ },
+ {
+  "id": "elf_130da4",
+  "offset": 1248676,
+  "jp": "[WAR]ﾓﾃﾞﾙﾜｰｸが最大(%d)に達しています。[lf]",
+  "en": "",
+  "max": 39,
+  "box": "data",
+  "status": "data",
+  "notes": "Diagnostic log."
+ }
+]

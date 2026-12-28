@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 4. Extract is next. Phases 0 through 3 passed on 2026-12-29.
+- **Phase:** 5. Engine spike and marker build next. Phases 0 through 4 passed on 2026-12-29.
 - **Done:**
   - Repo wired: check, pre-commit hook, `rom.sha1`, PPSSPP headless (qa-4) and window build (v2.0.2). Smoke route
     `tools/routes/boot.txt`: cold boot -> main menu.
@@ -14,10 +14,14 @@ Updated at the end of every session. Keep it to what the next session needs; his
   - Identity build: `python -X utf8 tests/test_identity.py` repacks all 18 ISO files and compares the full image.
     `build.archives(first_edits, resource_edits)` takes unpacked bytes by leaf path and regenerates `seekmap.dat`.
     Unchanged gzip streams keep their original encoding. The test also checks fresh compression of all 100 streams.
-- **Next (phase 4):** extract the text to `script/` and test byte-for-byte encoding round trips and range coverage.
-  Start with `docs/re/text.md` and `docs/re/program.md`.
+  - Extracted four JSON banks in `script/`. `python -X utf8 tests/test_extract.py` verifies round trips and
+    range coverage for 197 text and 55 data records against the dump and the original `work/re/EBOOT.ELF`.
+    See `docs/re/text.md` and `docs/re/program.md` for the formats, control codes, limits and scan results.
+- **Next (phase 5):** find the long-line crash limit first (about 75 ASCII characters crashed the save prompt).
+  Make the font decision, build ID markers, measure each box in game and run the skill's `boxes.py`.
+  Skip `status: data` and preserve printf arguments. Current groups are provisional. Fixed-slot `max` values
+  count bytes, excluding the NUL.
 - **Later:**
-  - Phase 5: a line of about 75 ASCII characters crashes the game (`docs/re/text.md`); find the limit first.
   - Phase 7/8: a changed EBOOT moves the code addresses in `warp.py` (`GATES`, `SET_STATE`) and `scenes.tsv` only if
     code is added or removed; in-place string edits don't.
 - **Not reachable without downloaded magazine data:** the clock and its settings (`text.dat` lines 83-135), Bind

@@ -31,3 +31,34 @@ the save prompt (verified). There is no font or width table to patch for Latin t
 not found yet; find it before translating.
 
 Program strings (magazine names, loading errors): `program.md`.
+
+## Extracted script
+
+`python -X utf8 tools/extract.py` creates missing JSON files only. Use `--show utf16` (or another
+bank name) to print a fresh bank without overwriting edits. The original ISO and the plain program
+described in [program.md](program.md) are required. `python -X utf8 tests/test_extract.py` checks the
+committed Japanese, all offsets, round trips and coverage against those inputs.
+
+| Bank | Text | Data | Addressing |
+|---|---:|---:|---|
+| utf8 | 6 | 4 | Save titles and descriptions. Keep the two game IDs, DAT and the empty suffix. |
+| utf16 | 136 | 2 | The spacer at 35 and empty suffix at 137 stay in place. |
+| program | 54 | 49 | Plain ELF file offsets. Keep all repeated issue names as separate slots. |
+| sfo | 1 | 0 | UTF-8 XMB TITLE in PARAM.SFO, 127 bytes plus NUL. |
+
+The `line` indices start at zero and match `warp.py view`. Both GPDA names end in a space after `.gz`.
+Offsets in these two files refer to the original uncompressed bytes. Rebuild by joining all rows,
+including the final empty one, with CRLF. `[n]` encodes the ASCII underscore and `[p]` the fullwidth
+underscore. `[lf]` is a literal LF in diagnostic strings. Preserve printf arguments in order. Rows
+sharing a `dup` key belong to one number prompt. Test each pair together. Only 63/64 has been
+verified on screen so far.
+
+Exclude `status: data` from markers, translation and insertion. The 197 remaining rows include
+digits, symbols and existing English. The `box` values are provisional until phase 5. A numeric
+`max` is the in-place byte budget excluding the NUL, including alignment padding in ELF slots.
+A null value means the line table has no fixed slot. Screen limits still need measurement.
+
+Verified by byte scan of the unpacked archives. Outside the two text members, the name and Unicode
+kana searches found no matches. Shift-JIS kana runs occurred in GIM pixels. In the program the two
+outlying runs at 0xf4e8d and 0xf5021 cross entries of character tables. The scan cannot identify text
+drawn as art or assembled in code. See [graphics.md](graphics.md) for art and the staff movie.

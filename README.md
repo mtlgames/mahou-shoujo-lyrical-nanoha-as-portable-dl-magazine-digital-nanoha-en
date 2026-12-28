@@ -24,6 +24,7 @@ Known issues: see [Issues](../../issues).
 | Path | What it is |
 |---|---|
 | `build.py` | Builds the English image from your dump. |
+| `script/` | Original text and translation fields. [Text format and coverage](docs/re/text.md). |
 | `glossary.md` | Binding names, terms and style rules. |
 | `tools/` | Python tools the build uses, and QA helpers. |
 | `tests/` | unittest suite (tests that need the dump skip when it is absent). |
@@ -35,7 +36,8 @@ Known issues: see [Issues](../../issues).
 
 ## Build your own patched image
 
-Needs Python 3.12+ and your own dump of the Japanese game.
+Needs Python 3.12+ and your own dump of the Japanese game. The extraction tests in the full check
+also require the matching [plain program](docs/re/program.md) in `work/re/EBOOT.ELF`.
 
 ```sh
 git clone https://github.com/mtlgames/mahou-shoujo-lyrical-nanoha-as-portable-dl-magazine-digital-nanoha-en

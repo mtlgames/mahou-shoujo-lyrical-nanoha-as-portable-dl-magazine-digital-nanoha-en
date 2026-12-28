@@ -4,7 +4,7 @@ Disc ID `NPJH00031` (PSN release, disc version 1.01, `PSP_SYSTEM_VER` 6.20). Fil
 
 | File | Size | What it is |
 |---|---|---|
-| `SYSDIR/EBOOT.BIN` | 1.6 MB | encrypted program; `BOOT.BIN` beside it is 348 bytes shorter and hasn't been looked at yet |
+| `SYSDIR/EBOOT.BIN` | 1.6 MB | encrypted program. `BOOT.BIN` beside it is 348 bytes shorter and contains only zeroes (verified from the original ISO). |
 | `USRDIR/first.dat` | 1.5 MB | GPDA: image-sharing graphics, logos, save icon and picture, `seekmap.dat`, system sounds, `text.dat` |
 | `USRDIR/resource.dat` | 1.9 MB | GPDA: `block.dat` (Bind Breaker), `clock.dat` (Vinette Clock), `init.dat` (13 voice clips), `title.dat` (title and menus) |
 | `USRDIR/bgm.afs` | 11 MB | AFS with 3 entries, presumably music (not opened yet) |

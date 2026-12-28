@@ -1,0 +1,112 @@
+[
+ {
+  "id": "utf8_000",
+  "offset": 0,
+  "line": 0,
+  "jp": "NPJH00031",
+  "en": "",
+  "max": null,
+  "box": "data",
+  "status": "data",
+  "notes": "Save identifier. Keep unchanged."
+ },
+ {
+  "id": "utf8_001",
+  "offset": 11,
+  "line": 1,
+  "jp": "魔法少女リリカルなのはA'ｓPORTABLE　DLマガジン　デジタルなのは　カタログバインダー",
+  "en": "",
+  "max": null,
+  "box": "save",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "utf8_002",
+  "offset": 130,
+  "line": 2,
+  "jp": "セーブデータ",
+  "en": "",
+  "max": null,
+  "box": "save",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "utf8_003",
+  "offset": 150,
+  "line": 3,
+  "jp": "「魔法少女リリカルなのはA'ｓPORTABLE　DLマガジン　デジタルなのは　カタログバインダー」のセーブデータです。",
+  "en": "",
+  "max": null,
+  "box": "save",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "utf8_004",
+  "offset": 305,
+  "line": 4,
+  "jp": "ULJS00241",
+  "en": "",
+  "max": null,
+  "box": "data",
+  "status": "data",
+  "notes": "Save identifier. Keep unchanged."
+ },
+ {
+  "id": "utf8_005",
+  "offset": 316,
+  "line": 5,
+  "jp": "DAT",
+  "en": "",
+  "max": null,
+  "box": "data",
+  "status": "data",
+  "notes": "Save identifier. Keep unchanged."
+ },
+ {
+  "id": "utf8_006",
+  "offset": 321,
+  "line": 6,
+  "jp": "魔法少女リリカルなのはA's PORTABLE－THE BATTLE OF ACES－",
+  "en": "",
+  "max": null,
+  "box": "save",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "utf8_007",
+  "offset": 392,
+  "line": 7,
+  "jp": "アペンドデータ",
+  "en": "",
+  "max": null,
+  "box": "save",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "utf8_008",
+  "offset": 415,
+  "line": 8,
+  "jp": "「魔法少女リリカルなのはA's PORTABLE－THE BATTLE OF ACES－」のアペンドデータです。",
+  "en": "",
+  "max": null,
+  "box": "save",
+  "status": "todo",
+  "notes": ""
+ },
+ {
+  "id": "utf8_009",
+  "offset": 525,
+  "line": 9,
+  "jp": "",
+  "en": "",
+  "max": null,
+  "box": "data",
+  "status": "data",
+  "notes": "Empty suffix after the last CRLF."
+ }
+]
