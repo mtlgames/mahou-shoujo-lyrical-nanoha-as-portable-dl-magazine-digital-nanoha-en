@@ -1,5 +1,6 @@
 # name	gates	proof	route
-# Screens past a START in Bind Breaker, the clock and the movie/theme lists need downloaded issues (docs/re/program.md).
+# ClockOption runs on the disc alone. The clock itself, stages and movie/theme lists need downloaded issues.
+clock_settings	options	6df54:10,6f0e0:11,785e0:5	@boot;6 circle;240 -
 save_prompt	0	6603c:9,3ed14:2	600 -
 title	0	37efc:4	@title;100 -
 menu_clock	0	38360:f	@boot

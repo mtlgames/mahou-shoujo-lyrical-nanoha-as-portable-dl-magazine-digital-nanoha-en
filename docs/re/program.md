@@ -59,4 +59,12 @@ issue and the game crashes; the clock shows the load-failed message; movies and 
   load buffer.
 - `0x50e80`..`0x51040`: loader of the downloaded magazine data (strings `LoadResTable:...`, `sceNpDrm...`): u32 size,
   payload, u32 CRC at the end. It is not used for `first.dat`/`resource.dat` (guess, from the DRM calls).
-- `0x226c0`: walks a list of 0x14-byte records by type (1-4). The long-line crash below lands here.
+- `0x226c0`: walks a list of 0x14-byte records by type (1-4). The [long-line crash](layout.md) lands here.
+
+## Clock settings without downloaded data
+
+Verified in PPSSPP on both original and marker text. The branch at `0x6df48` normally requests state
+0x24 (no magazine). The debug tool's `options` route requests 0x10 instead. The dispatch table at
+0xe03dc leads to `0x6cf6c`, which calls `0x6efd0` to construct ClockOption. It progresses to 0x11 and
+the options page reaches `785e0:5`. The loop at `0x78228` caches 53 strings starting with index 82.
+Only the emulator's memory changes. Nothing in the built program forces this route.

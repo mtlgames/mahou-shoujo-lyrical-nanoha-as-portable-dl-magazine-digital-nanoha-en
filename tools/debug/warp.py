@@ -8,7 +8,7 @@ state the game set, and leaves work/states/<name>.ppst and <name>.png. Exit 1 li
 state change of each scene (to write a new row's proof column).
 
 scenes.tsv: name, gates, proof, route (tab-separated, "#" comments).
-  gates  1 = force the "magazine data present" checks on (the issues were downloads and are not on the disc), else 0
+  gates  1 = force the "magazine data present" checks on, options = open ClockOption on missing data, else 0
   proof  CALLER:STATE[,..] (hex): calls of the screen state setter that must all be among the scene's last 10
   route  emu.py route steps separated by ";"; @title and @boot expand to tools/routes/boot.txt up to the title screen
          and up to the main menu"""
@@ -17,6 +17,7 @@ import base64
 import shutil
 import struct
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -47,8 +48,14 @@ class Run(psp.Run):
         shutil.rmtree(out / "memstick", ignore_errors=True)
         self.changes = []
         super().__init__(psp.find_emu(None), str(iso), str(out), state and str(state))
+        self.deadline = time.monotonic() + 240
         self.ws.s.settimeout(600)
-        if gates:
+        if gates == "options":
+            # At Clock's no-data branch open the standalone options page (state 16).
+            pc = BASE + 0x6DF48
+            assert self.ws.mem(pc, 4) == struct.pack("<I", 0x24050024)
+            self.write(pc, struct.pack("<I", 0x24050010))
+        elif gates:
             for a in GATES:
                 old, = struct.unpack("<I", self.ws.mem(BASE + a, 4))
                 assert old >> 26 == 0x23, f"{a:x} is not a load word: {old:08x}"  # lw: the code moved
@@ -69,6 +76,8 @@ class Run(psp.Run):
 
     def wait_stop(self, target):
         r = super().wait_stop(target)
+        if time.monotonic() > self.deadline:
+            raise TimeoutError("Repeated stops without completing the route")
         if self.ws.call("cpu.status")["pc"] == SET_STATE:
             self.changes.append((self.reg("ra") - BASE, self.reg("a1")))
         return r
@@ -100,13 +109,13 @@ def scenes():
     for line in SCENES.read_text(encoding="utf-8").splitlines():
         if line.strip() and not line.startswith("#"):
             name, gates, proof, r = line.split("\t")
-            rows.append((name, gates == "1", proof, r))
+            rows.append((name, {"0": False, "1": True, "options": "options"}[gates], proof, r))
     return rows
 
 
-def play_scene(iso, row, trace=False):
+def play_scene(iso, row, trace=False, *, runs=RUNS, states=STATES):
     name, gates, proof, r = row
-    out = RUNS / name
+    out = runs / name
     run = None
     try:
         run = Run(iso, out, gates)
@@ -121,8 +130,8 @@ def play_scene(iso, row, trace=False):
         if missing:
             return f"{name}: no {','.join(missing)} in the last state changes {' '.join(got)} ({out})"
         run.ws.call("cpu.breakpoint.remove", address=SET_STATE)
-        run.save_state(str(STATES / f"{name}.ppst"))
-        shutil.copy(shot, STATES / f"{name}.png")
+        run.save_state(str(states / f"{name}.ppst"))
+        shutil.copy(shot, states / f"{name}.png")
     except Exception as e:  # one dead emulator must not hide the other scenes' results
         return f"{name}: {e!r} ({out})"
     finally:

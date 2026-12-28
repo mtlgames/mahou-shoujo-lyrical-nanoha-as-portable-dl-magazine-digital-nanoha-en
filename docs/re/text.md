@@ -25,10 +25,8 @@ the save prompt (verified). There is no font or width table to patch for Latin t
 `{u32 length, u32 pointer}` after a flags word. A dialog or menu description keeps the text it opened with, so
 `warp.py view` swaps the entry before the box opens. The main menu's button guide is built once with the menu.
 
-**Open (phase 5): long lines crash.** Replacing line 63 with one of about 75 ASCII characters before its first `＿`
-(longer than any original line) made the game read bad pointers and loop (`0x08826890`, the record walker at vaddr
-`0x226c0`, see `program.md`). A short ASCII line works. The limit (characters per line, glyphs per box, or pixels) is
-not found yet; find it before translating.
+**Long lines** can crash at `0x08826890`. The line must fit a texture before it is scaled to the screen.
+The measured ceiling is 509 unscaled pixels. See [layout.md](layout.md) for the tests and smaller fields.
 
 Program strings (magazine names, loading errors): `program.md`.
 
@@ -46,7 +44,8 @@ committed Japanese, all offsets, round trips and coverage against those inputs.
 | program | 54 | 49 | Plain ELF file offsets. Keep all repeated issue names as separate slots. |
 | sfo | 1 | 0 | UTF-8 XMB TITLE in PARAM.SFO, 127 bytes plus NUL. |
 
-The `line` indices start at zero and match `warp.py view`. Both GPDA names end in a space after `.gz`.
+The `line` indices start at zero. Add one for `warp.py view`, which takes one-based line numbers.
+Both GPDA names end in a space after `.gz`.
 Offsets in these two files refer to the original uncompressed bytes. Rebuild by joining all rows,
 including the final empty one, with CRLF. `[n]` encodes the ASCII underscore and `[p]` the fullwidth
 underscore. `[lf]` is a literal LF in diagnostic strings. Preserve printf arguments in order. Rows
@@ -54,9 +53,9 @@ sharing a `dup` key belong to one number prompt. Test each pair together. Only 6
 verified on screen so far.
 
 Exclude `status: data` from markers, translation and insertion. The 197 remaining rows include
-digits, symbols and existing English. The `box` values are provisional until phase 5. A numeric
+digits, symbols and existing English. Resolve the broad `box` values with `tools/layout.py:group`. A numeric
 `max` is the in-place byte budget excluding the NUL, including alignment padding in ELF slots.
-A null value means the line table has no fixed slot. Screen limits still need measurement.
+A null value means the line table has no fixed slot. Screen limits are in `docs/boxes.tsv`.
 
 Verified by byte scan of the unpacked archives. Outside the two text members, the name and Unicode
 kana searches found no matches. Shift-JIS kana runs occurred in GIM pixels. In the program the two

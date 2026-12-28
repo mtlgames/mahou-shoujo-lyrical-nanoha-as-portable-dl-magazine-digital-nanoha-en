@@ -12,3 +12,11 @@
 - pipeline.md §Extract: a NUL-delimited scan missed three Shift-JIS messages after binary data ending in 0xff.
 - pipeline.md §Identity: Python 3.14 on Windows can use zlib-ng. Even at level 9 with matching gzip headers,
   deflate bytes can differ. Keep the stored stream for unchanged data and test fresh compression separately.
+- pipeline.md §Width gate — a 509 px line renders at about 340 screen pixels. Check native libfont advances
+  before scaling. A longer line can fail texture allocation even with room left on screen.
+- platform-psp.md — after a bad read, PPSSPP can keep returning stepping events at one emulated time.
+  A socket timeout alone never fires. Give the entire route a deadline as well.
+- emulator-qa.md — under load, even a 90-frame redraw can hit a 15-second WebSocket timeout.
+  The box probe allows 120 seconds per stop and resets its overall deadline for each case.
+- pipeline.md §Width gate — `boxes.py` takes headerless rows or a commented header. It skips numeric checks
+  for `px` groups. The project must measure both Japanese and English itself.

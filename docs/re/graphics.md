@@ -15,6 +15,7 @@ program.
 | 117_0 | `block.dat/title.dat/blockhelp2` | 512x272 | help page 2: items (rotated) |
 | 154_0 | `clock.dat/ClockTitle.dat/vine_help` | 512x272 | clock controls page |
 | 155_0 | `clock.dat/ClockTitle.dat/vine_title` | 512x272 | the menu under the logo: 開始 / 操作説明 / 終了 |
+| 176_0 | `title.dat/titlebg` | 512x272 | ©なのはA's PROJECT at the foot of the image. Keep the logo decision below. The title shows this texture even with markers in lines 19 and 20. |
 | - | `PSP_GAME/PIC0.PNG` | | XMB description of the binder |
 | - | `PSP_GAME/ICON0.PNG`, `PIC1.PNG` | | the caption カタログバインダー (the logo above it stays, see below) |
 | - | `PSP_GAME/USRDIR/staff.pmf` | 480x272, 95.8 s, 29.97 fps | staff roll: white text over animated art, baked into the H.264 video (D3: English) |
