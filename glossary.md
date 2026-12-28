@@ -1,17 +1,15 @@
-# Glossary - <Game title>
+# Glossary - DL Magazine Digital Nanoha
 
 Binding for every translator and reviewer. Agents propose additions in reports; only the controller edits this file.
 
-## Rulings (asked of the user once; options and reasons in docs/decisions.md)
-- Honorifics: <kept, hyphenated (Johannes-san) | dropped>. Name order: <JP | Western>.
-- Romanisation source: <official art / anime / Hepburn>.
-- Credits: <stay kanji | English>.
-- Register / flavour: <e.g. keep light JP flavour>. Sound effects: <*Slam!*>.
-- Abbreviations: <default: full names and terms everywhere, prefer engine changes over shortening>.
+## Rulings (the owner's; options and reasons in docs/decisions.md)
+- Honorifics: kept, hyphenated (Nanoha-chan). Name order: Western (Nanoha Takamachi).
+- Romanisation source: official English names, else an earlier fan patch, else Hepburn without macrons.
+- Credits: English.
+- Abbreviations: full names and terms everywhere, prefer engine changes over shortening.
 
 ## Style rules
-- Punctuation map: 「」 -> "...", 『』 -> '...', ・・・ -> ..., ！？ -> !?, <more>.
-- <voice notes per character, or point to docs/style-reference.md>
+- Punctuation map: 「」 -> "...", 『』 -> '...', ・・・ -> ..., ！？ -> !?, ＿ and _ are the game's own break codes (docs/re/text.md).
 
 ## Characters
 | JP | EN | max | notes | Avoid |
@@ -26,4 +24,3 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 |---|---|---|---|---|
 
 ## Decisions from earlier batches
-- <batch> <JP> -> <EN> (reason)

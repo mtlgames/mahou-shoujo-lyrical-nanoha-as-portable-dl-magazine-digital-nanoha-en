@@ -1,0 +1,6 @@
+# Cold boot, empty memstick -> create the save -> logos -> title -> main menu ("Vinette Clock" item).
+300 -
+4 cross
+1300 -
+4 start
+500 -

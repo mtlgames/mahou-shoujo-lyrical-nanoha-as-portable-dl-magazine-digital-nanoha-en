@@ -12,4 +12,5 @@ Addresses are for the dump in `rom.sha1` unless a note says otherwise.
 
 | File | Covers | State |
 |---|---|---|
-| <text.md> | <encoding, control codes, pointer tables> | <verified / partly guessed> |
+| `containers.md` | disc layout, GPDA archives, `seekmap.dat`, gzip members | layout verified, seekmap hash open |
+| `text.md` | `text.dat` tables and their break codes | encoding verified, use of the codes a guess |

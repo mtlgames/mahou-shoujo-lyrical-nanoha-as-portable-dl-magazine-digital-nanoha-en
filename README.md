@@ -1,7 +1,7 @@
-# <Game title> English translation
+# Magical Girl Lyrical Nanoha A's Portable: DL Magazine Digital Nanoha English translation
 
-Unofficial English fan translation of **<Game title>** (<platform>, <publisher>, <year>): the source text and tools
-that build the patch.
+Unofficial English fan translation of **Magical Girl Lyrical Nanoha A's Portable: DL Magazine Digital Nanoha - Catalog
+Binder** (PSP, Bandai Namco Games, 2010): the source text and tools that build the patch.
 
 **Just want to play?** Download the patch from [Releases](../../releases) and follow its README. This repository holds
 no game data you can play; you need your own dump of the Japanese game.
@@ -13,38 +13,36 @@ helps most.
 
 | Part | Status |
 |---|---|
-| <Dialogue / story> | <Translated> |
-| <Menus, items, skills, system messages> | <Translated> |
-| <Title screen, logos, graphics with text> | <Translated / Left in Japanese> |
-| <Name entry> | <Translated / Japanese kana only> |
-| <Songs, voiced lines, credits roll> | <Left in Japanese> |
+| Menus, descriptions, system and save messages | Not started |
+| Title screen, menus and help pages drawn as graphics | Not started |
+| Staff roll movie | Not started |
 
-Known issues: <none known / see [Issues](../../issues)>.
+Known issues: see [Issues](../../issues).
 
 ## What's here
 
 | Path | What it is |
 |---|---|
-| `script/` | Every text block: original Japanese and English. Translation fixes go here. |
+| `build.py` | Builds the English image from your dump. |
 | `glossary.md` | Binding names, terms and style rules. |
-| `tools/` | Python build chain: extract, insert, lint, release. |
-| `tests/` | pytest suite (ROM-dependent tests skip when the ROM is absent). |
+| `tools/` | Python tools the build uses, and QA helpers. |
+| `tests/` | unittest suite (tests that need the dump skip when it is absent). |
 | `docs/re/` | Reverse-engineering notes. |
 | `docs/decisions.md`, `docs/status.md`, `docs/status.json` | Rulings with their reasons; current progress and open bugs; each phase's check and whether it passed. |
 | `docs/fonts.md` | Fonts used and their licences. |
 | `AGENTS.md` | Instructions for coding agents (`CLAUDE.md` points to it). |
 | `.codex/agents/`, `.opencode/agents/` | Subagent types (translator, reviewer, visual QA, playtester, graphics) for Codex and opencode; Claude Code gets them from the plugin. |
 
-## Build your own patched ROM
+## Build your own patched image
 
 Needs Python 3.12+ and your own dump of the Japanese game.
 
 ```sh
-git clone https://github.com/minhnhattonthat/<repo>
-cd <repo>
-# copy your dump to: rom/<file>
-#   (<size> bytes, SHA-1 <sha1>; the build refuses any other dump, see rom.sha1)
-python -X utf8 tools/build.py                          # -> build/<game>_en.<ext>
+git clone https://github.com/mtlgames/mahou-shoujo-lyrical-nanoha-as-portable-dl-magazine-digital-nanoha-en
+cd mahou-shoujo-lyrical-nanoha-as-portable-dl-magazine-digital-nanoha-en
+# copy your dump to: "rom/Mahou Shoujo Lyrical Nanoha As Portable - DL Magazine Digital Nanoha (Japan).iso"
+#   (140738560 bytes, SHA-1 69fb45264ead54c18139ac018aa557954a54f9bd; the build refuses any other dump, see rom.sha1)
+python -X utf8 build.py                                # -> build/digital_nanoha_en.iso
 python -X utf8 tools/check.py                          # tests + text lint
 ```
 
@@ -56,8 +54,8 @@ If you enjoy this translation, you can support my work on Ko-fi:
 
 ## Licence
 
-Tools and English translation: MIT. The original Japanese text in `script/` is <publisher>'s and is included only so
-the translation can be checked against it. <Game title> is (c) <publisher>; this project is not affiliated with them.
-Do not share patched ROMs.
+Tools and English translation: MIT. The original Japanese text belongs to its rights holders and is included only so
+the translation can be checked against it. Magical Girl Lyrical Nanoha A's Portable is (c) NANOHA A's PROJECT, (c) 2010
+NBGI; this project is not affiliated with them. Do not share patched images.
 
 The translation was made with extensive AI assistance (Claude by Anthropic). Corrections are very welcome.
