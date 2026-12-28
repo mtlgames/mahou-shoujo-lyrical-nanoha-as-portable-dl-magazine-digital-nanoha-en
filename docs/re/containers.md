@@ -21,10 +21,24 @@ strings about `Vol.%d` data being broken or unlicensed point the same way).
 Most graphics (`.gim`, `.gim.gz`) and the `text.dat` members are gzip streams; the header bytes are always
 `1f8b 0800 00000000 02 0b`.
 
-## seekmap.dat (format read from the plain text, use not proven)
+## seekmap.dat (used by the game: verified)
 
 A gzipped text file in `first.dat`. One line per member of `resource.dat`, tab-indented by depth:
 `name offset size hash flag count`, for example `block.dat 2048 804864 3822471181 0 6`. Offsets are absolute in
-`resource.dat` (`block.dat/game.dat` is at 4096), sizes are the stored (compressed) sizes. The game probably seeks
-by this map, so a member that moves or changes size needs a new line. Open: what the hash covers (the name, or the
-data?) and whether the game checks it.
+`resource.dat` (`block.dat/game.dat` is at 4096), sizes are the stored (compressed) sizes. Line 1 is `resource.dat`
+itself with its total size.
+
+**The game loads by this map** (verified: emulator, scratch builds). Growing `block.dat/game.dat/ball0.gim`, which
+shifts every later member, and mirroring `title.dat/menu01.gim` without touching the map: the save prompt shows, then
+the screen stays black after it. The same build with every line's offset and size rewritten in `seekmap.dat` shows the
+main menu with the mirrored label. So **every build that changes `resource.dat` must rewrite the map** (phase 3/7:
+put it in `gpda.py` with a test).
+
+The hash column was left as it was for the changed member and the game accepted it (verified for `ball0.gim` and
+`menu01.gim` as far as the main menu). What it covers is unknown: CRC-32 of the stored bytes, of the gunzipped bytes
+and of the name, and Adler-32, all fail to match.
+
+`first.dat` has no map: a changed `text.dat` member of another size works (`text.md`).
+
+**Room to grow**: `iso9660.patch` moves a file that no longer fits to the end of the image (verified: the grown
+`resource.dat` above boots).

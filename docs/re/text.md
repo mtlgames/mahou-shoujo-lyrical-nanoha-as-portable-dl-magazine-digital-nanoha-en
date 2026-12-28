@@ -5,14 +5,25 @@
 | Member | Encoding | Content |
 |---|---|---|
 | `utf8.txt.gz` | UTF-8 | 9 lines: disc IDs, save-data title and descriptions, the append-data texts of the sister game `ULJS00241` |
-| `utf16.txt.gz` | UTF-16LE with BOM, CRLF | one string per line: menus, item descriptions, save and install messages, clock options |
+| `utf16.txt.gz` | UTF-16LE, **no BOM** (write with `utf-16-le`), CRLF | 138 lines (the last empty): menus, item descriptions, save and install messages, clock options |
 
-Guesses, still to be proven:
-- The program picks a string by its line number, so lines must never be added or removed (one line is a lone `　`).
-- `_` is a line break and `＿` a paragraph or choice break (`はい＿いいえ`). The first boot prompt fits this: small gap at
-  `_`, bigger gap at `＿`. But the menu descriptions use `＿` for plain line breaks.
-- Some messages are split around a number the program inserts (`...作成するには_` + size + `KBの空き容量が...`).
+**Format**: no pointers and no offsets; a string is its line number, so lines are never added or removed (line 35 is a
+lone `　`). Recompressing the member with `gpda.zip_` boots and reads correctly, and a longer or shorter member is fine
+(verified on the first save prompt).
 
-Drawn with a system font through `libfont.prx` (guess: the disc ships that module and has no font file of its own).
+**Break codes** (verified on the first save prompt, lines 63-64, with an edited line):
 
-Not searched yet: strings inside `EBOOT.BIN`. Text drawn as graphics isn't surveyed yet either.
+- `_` line break;
+- `＿` paragraph break (blank half-line). Menu descriptions (lines 36-40) use it for every line, and `はい＿いいえ`
+  (lines 17, 18) uses it to separate choices.
+- Messages split around a number the program inserts: line 63 ends in `_`, then the KB figure, then line 64 (verified).
+
+**Drawing**: system font through `libfont.prx` (no font file on the disc). ASCII renders, proportionally, centred on
+the save prompt (verified). There is no font or width table to patch for Latin text.
+
+**Open (phase 5): long lines crash.** Replacing line 63 with one of about 75 ASCII characters before its first `＿`
+(longer than any original line) made the game read bad pointers and loop (`0x08826890`, the record walker at vaddr
+`0x226c0`, see `program.md`). A short ASCII line works. The limit (characters per line, glyphs per box, or pixels) is
+not found yet; find it before translating.
+
+Program strings (magazine names, loading errors): `program.md`.

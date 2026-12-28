@@ -12,5 +12,7 @@ Addresses are for the dump in `rom.sha1` unless a note says otherwise.
 
 | File | Covers | State |
 |---|---|---|
-| `containers.md` | disc layout, GPDA archives, `seekmap.dat`, gzip members | layout verified, seekmap hash open |
-| `text.md` | `text.dat` tables and their break codes | encoding verified, use of the codes a guess |
+| `containers.md` | disc layout, GPDA archives, `seekmap.dat`, gzip members | layout and map verified, hash open |
+| `text.md` | `text.dat` tables, break codes, drawing | verified; long-line crash limit open |
+| `program.md` | EBOOT decryption, its Japanese strings, loaders | strings found by scan |
+| `graphics.md` | every text-bearing image and the staff movie | surveyed statically, screens not yet matched |

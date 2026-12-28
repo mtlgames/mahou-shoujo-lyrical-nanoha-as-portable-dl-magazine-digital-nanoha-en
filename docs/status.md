@@ -2,22 +2,24 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 1. Research and recon is next. Setup (phase 0) passed on 2026-12-29.
+- **Phase:** 2. Debug tool is next. Setup (0) and recon (1) passed on 2026-12-29.
 - **Done:**
-  - Repo wired: check, pre-commit hook, `rom.sha1`, PPSSPP headless (qa-4) and window build (v2.0.2), guard hook proven
-    in the session. `build.py` runs with no edits and gives an image with the dump's own SHA-1.
-  - Smoke route `tools/routes/boot.txt`: cold boot -> save prompt -> logos -> title -> main menu. State there:
-    `work/states/menu.ppst` (original data).
-  - First look at the disc, ahead of phase 1: `docs/re/containers.md` (GPDA archives, `tools/gpda.py` rebuilds both
-    byte-identical) and `docs/re/text.md` (one UTF-16 string table of under 200 lines, so most of the work is graphics).
-- **Next (phase 1):**
-  - Search for an earlier patch and documentation of this disc (not done yet).
-  - Decrypt `EBOOT.BIN` (`pyeboot`), look for strings in it, find how it reads `text.dat`, what it does with `_` and `＿`,
-    how it draws text (`libfont.prx`), and whether it checks the hash in `seekmap.dat`.
-  - Graphics survey into `docs/re/graphics.md`: every GIM in both archives (`gim.py scan work/unpacked`), the four XMB
-    and two save pictures, and `staff.pmf`. Check whether the voice clips (`init.dat`, `block.dat/voice.dat`) play
-    with or without text on screen.
-- **Open bugs:** none.
-- **Not checked:** keyboard input in the PPSSPP window (`tools/ppsspp/`), because the run is unattended. Input does reach
-  the game in the headless build (`emu.py --selfcheck` passed).
-- **Waiting on the user:** nothing.
+  - Repo wired: check, pre-commit hook, `rom.sha1`, PPSSPP headless (qa-4) and window build (v2.0.2). Smoke route
+    `tools/routes/boot.txt`: cold boot -> main menu; state there `work/states/menu.ppst` (original data).
+  - Recon in `docs/re/`: GPDA archives, `seekmap.dat` (**the game loads `resource.dat` by it; rewrite it on every
+    change**), string table and break codes, EBOOT decryption and strings, graphics survey. No earlier English patch
+    found (web search).
+- **Next (phase 2):**
+  - Scene list for `tools/debug/scenes.tsv`. Without magazine data these open from the main menu: each item's
+    description, the missing-data dialog, the system-data save prompt, the Bind Breaker vertical-hold dialog, title and
+    help pages. From the menu: `6 circle` picks an item, `6 down` moves. Movies, custom theme and staff items not tried.
+  - Screens behind downloaded magazine data (Vinette Clock, Bind Breaker stages) need a way in, or are checked in the
+    string viewer and by texture only. The loader at `0x50e80` probably reads that data from the memstick (`program.md`).
+- **Later:**
+  - Phase 3/7: `seekmap.dat` rewrite in `tools/gpda.py` with a test.
+  - Phase 5: a line of about 75 ASCII characters crashes the game (`docs/re/text.md`); find the limit first.
+- **Open bugs:** none in the build.
+- **Not checked:** keyboard input in the PPSSPP window (`tools/ppsspp/`), because the run is unattended. Whether the
+  voice clips play with text on screen.
+- **Waiting on the user:** (not blocking) do you have the downloaded magazine data (準備号 to 第六号)? Without it the
+  clock and the Bind Breaker game cannot be opened; work carries on without it.
