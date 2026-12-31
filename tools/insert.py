@@ -9,10 +9,13 @@ import disc
 import extract
 import sfo
 
-# In-place EBOOT layout patch for ClockOption's Alarm Pattern row (docs/re/program.md, docs/re/layout.md):
-# scales both columns (pattern and voice/effect) and their selection boxes from 0.85f (0x3f59999a) to 0.78f
-# (0x3f47ae14), and shifts the voice column from x=370 (0x172) to x=392 (0x188) (box x=369 -> 391) so full
-# weekday ranges ("Monday-Saturday", "Sundays/Holidays") fit beside "Voice 1"/"Voice 2"/"Effect".
+# In-place EBOOT layout patch for ClockOption (docs/re/program.md, docs/re/layout.md):
+# - Alarm Pattern row: scales both columns and their selection boxes from 0.85f (0x3f59999a) to 0.78f (0x3f47ae14),
+#   and shifts the voice column from x=370 (0x172) to x=392 (0x188) (box x=369 -> 391) so full weekday ranges
+#   ("Monday-Saturday", "Sundays/Holidays") fit beside "Voice 1"/"Voice 2"/"Effect".
+# - Vinette Settings selection highlight box: reduces width multiplier from 1.5f (0x3fc00000) to 1.1875f (0x3f980000)
+#   so the highlight bar and right selection arrow stay clear of the x=213 value column on every selectable row
+#   (Room, Mode, Event, Main Outfit, Second Outfit).
 CLOCK_PATCH = (
     (0x7A9F4, 0x3C023F59, 0x3C023F47),  # 0x7a9a0: lui v0, 0.78f (Alarm Pattern text scale)
     (0x7A9F8, 0x3442999A, 0x3442AE14),  # 0x7a9a4: ori v0, 0.78f
@@ -24,6 +27,7 @@ CLOCK_PATCH = (
     (0x7ACE4, 0x3C023F59, 0x3C023F47),  # 0x7ac90: lui v0, 0.78f (Voice highlight scale)
     (0x7ACE8, 0x3442999A, 0x3442AE14),  # 0x7ac94: ori v0, 0.78f
     (0x7AD10, 0x24420171, 0x24420187),  # 0x7acbc: addiu v0, v0, 391 (Voice highlight x)
+    (0x7B5DC, 0x3C023FC0, 0x3C023F98),  # 0x7b588: lui v0, 1.1875f (Vinette Settings highlight width multiplier)
 )
 
 

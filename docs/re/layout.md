@@ -48,6 +48,10 @@ Give it its own line by starting 41 and 46 with a break. The actual names aren't
   pattern value (`x=228`) and voice value (`x=370 -> 392`) and their selection boxes (`x=227`, `x=369 -> 391`) scale
   from `0.85f` to `0.78f` (`0x7a9a0`, `0x7a9ec`, `0x7aa04`, `0x7ac1c`, `0x7ac90`, `0x7acbc`). This raises `clock`
   to 184 px and sets `voice` to 84 px without shifting any code addresses.
+- Vinette Settings' selection highlight box (`tools/insert.py`, `CLOCK_PATCH` at file `0x7b5dc` / vaddr `0x7b588`) is
+  patched in-place from `1.5f` (`0x3fc00000`) to `1.1875f` (`0x3f980000`) so the highlight bar and right selection
+  arrow stay cleanly left of the `x=213` value column across every selectable row (`Room`, `Mode`, `Event`,
+  `Main Outfit`, `Second Outfit`) while keeping the full `"Second Outfit"` label (D4, D17).
 - The JSON IDs are zero-based. A marker like `[63]` is `utf16_063`. For `warp.py view` add one.
   The ELF marker uses the last four hex digits of the file offset. The two tiny slots use
   `[B]` and `[.]`. Date and time suffixes 102, 103, 105 and 106 use `[i]`, `[j]`, `[l]` and

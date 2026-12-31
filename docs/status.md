@@ -72,6 +72,18 @@ Updated at the end of every session. Keep it to what the next session needs; his
     across only the 8 intended files, `ok: no original data found in the patch`), and zip packaging
     (`release/Digital_Nanoha_EN_v1.0.zip`, 13,008,717 bytes, sha1 `2f79cdd4d3274ff6b0b685251d25e77e69c9b3bc`, holding
     only the `.xdelta` patch + filled `README.md`).
+  - Vinette Settings highlight fix (2026-12-31, D17): verified against the untouched Japanese disc + untouched issues
+    (`work/qa/vinette_arrow_check/vinette_rows_jp_vs_en.png`) that no JP Vinette row overlaps the `x=213` value column,
+    whereas English `"Second Outfit"` (140 px vs JP's max `メイン衣装設定` 126 px) pushed the `1.5f` highlight box right
+    arrow to `x=213.75` onto the first letter of the value. Patched the Vinette highlight width multiplier in-place
+    (`tools/insert.py`, `CLOCK_PATCH`, `EBOOT.ELF` `0x7b5dc` / vaddr `0x7b588`: `1.5f` -> `1.1875f`), verified all 5
+    selectable rows (`Room`, `Mode`, `Event`, `Main Outfit`, `Second Outfit`) clear `x=213` cleanly, re-toured all 14
+    base QA scenes (`14/14` ok, `11/11` inkbox ok), passed 2-pass Codex visual QA on the 1 changed sheet
+    (`addon_clock_vinette/sheet`, `0` issues), and re-ran `python -X utf8 tools/release.py --version 1.0 --force`
+    (exit 0: `build/digital_nanoha_en.iso` 142,682,112 bytes sha1 `4281f1a395032acec43df8b7b286ef9284642f55`,
+    `release/Digital_Nanoha_EN_v1.0.xdelta` 13,004,676 bytes sha1 `001ad8a67db64ae8fe0b1cd2f20069ef85d3f29e`,
+    `release/Digital_Nanoha_EN_v1.0.zip` 13,008,708 bytes sha1 `0907adb78c4aeb5d872fd413c0facea8d1bc1abe`, `37/37`
+    tests + `533/533` lint, smoke 2.9 s, `jp_left` 0, `qa_gate` 30/30 + 3/3 ok, `patchaudit` ok).
 - **Next:** ready for owner review, real-hardware PSP/Vita verification if available, and publishing (`gh release
   create` is left to the owner).
 - **Memory:** other jobs share this machine. `tools/staff.py build` failed twice when memory ran out. Run it alone.
