@@ -28,16 +28,19 @@ Updated at the end of every session. Keep it to what the next session needs; his
   - Nine images redrawn (`tools/gfx.py` -> `gfx/`) and the staff movie (`script/credits.tsv`, `tools/staff.py`, Card 13
     updated to `KOBI Co., Ltd.` per `https://www.kobi.co.jp/about.html` and re-reviewed by `claude:claude-sonnet-5-6`).
     Method: `docs/re/graphics.md`. Name readings: `docs/credits.md`.
-  - Phase 7 complete: applied all polish fixes (`utf16_135`, `utf16_136`, `elf_1294b8`, `elf_129d74`, `elf_128b44`),
-    verified `utf16_016` has a Circle icon drawn beside it (`need_data_movie.png`), ticked all items in `docs/polish.md`,
-    re-exported chapters and re-reviewed both changed chapters with `claude:claude-sonnet-5-6` (`ok`, 0 Critical/Important,
-    `qa_gate.py check work/qa/story/manifest.tsv work/qa/story/verdicts --polish docs/polish.md` passed). Added
-    `insert.patch_elf` write logging and `tests/test_build.py`: builds a fresh ISO into a temp dir and verifies
-    `romdiff.py` on the disc (only the 8 intended files, their directory records and PVD volume size change) and on the
-    decrypted `EBOOT.ELF` via write log (only `CLOCK_PATCH` + 54 program slots), `~PSP` signing, decoded `first.dat` /
-    `resource.dat` leaves + `seekmap.dat`, `PARAM.SFO`/PNG/PMF assets, and zero leftover Japanese in built text.
-    Rebuilt `build/digital_nanoha_en.iso` (142,682,112 bytes, sha1 `1a88039737d1b245befca5866f6413f876af0cb9`); passed
-    `tools/check.py` (28 tests + lint), `tools/staff.py check` and `emu.py --smoke` (3.8 s).
+  - Phase 7 complete: applied all polish fixes (`utf16_135`, `utf16_136`, `utf16_037`, `utf16_062`, `elf_1294b8`,
+    `elf_129d74`, `elf_128b44`), verified `utf16_016` has a Circle icon drawn beside it (`need_data_movie.png`) and
+    confirmed by EBOOT disassembly (`0x37e90` callers) that `utf16_135`/`utf16_136` are never loaded at runtime, ticked
+    all items in `docs/polish.md`, re-exported chapters and ran fresh read-only story reviews on both chapters with
+    `claude:claude-sonnet-5-6` (`ok`, 0 Critical/Important, `qa_gate.py check work/qa/story/manifest.tsv
+    work/qa/story/verdicts --polish docs/polish.md` passed). Added `insert.patch_elf` write logging and
+    `tests/test_build.py`: builds a fresh ISO into a temp dir and verifies `romdiff.py` on the disc (only the 8 intended
+    files, their directory records and PVD volume size change) and on the decrypted `EBOOT.ELF` via write log (only
+    `CLOCK_PATCH` + 54 program slots), `~PSP` signing, decoded `first.dat` / `resource.dat` leaves (including exact
+    content equality for all 6 redrawn GIMs against `gfx.resource_edits()`) + `seekmap.dat`, `PARAM.SFO`/PNG/PMF assets,
+    and zero leftover Japanese in built text. Rebuilt `build/digital_nanoha_en.iso` (142,682,112 bytes, sha1
+    `21da7eb37c3307f21a913d04f1b7ea9b5d41e14d`); passed `tools/check.py` (28 tests + lint), `tools/staff.py check` and
+    `emu.py --smoke` (2.7 s).
 - **Next (phase 8):** formal visual-QA tour in the emulator on `build/digital_nanoha_en.iso`, covering both the 19
   disc-only scenes and the newly unlocked addon screens (`--memstick work/addons/memstick`), contact sheets / zoomed
   box crops / redrawn graphics shots, `inkbox.py` on choices/centred boxes, `textcover.py`, and independent visual-QA

@@ -102,17 +102,22 @@ class BuildIntegrity(unittest.TestCase):
         self.assertEqual(errs, [])
 
     def test_decoded_archive_leaves(self):
+        built_by_archive = {}
         for archive, expected_changes in (
             (disc.FIRST, INTENDED_FIRST_LEAVES),
             (disc.RESOURCE, INTENDED_RESOURCE_LEAVES),
         ):
             orig_leaves = {k: gpda.unzip(v) for k, v in gpda.walk(disc.read(archive, disc.ROM))}
             built_leaves = {k: gpda.unzip(v) for k, v in gpda.walk(disc.read(archive, self.iso))}
+            built_by_archive[archive] = built_leaves
             self.assertEqual(set(orig_leaves), set(built_leaves), archive)
             changed = {k for k in orig_leaves if orig_leaves[k] != built_leaves[k]}
             self.assertEqual(changed, expected_changes, archive)
+        expected_gims = gfx.resource_edits()
+        for leaf, _ in gfx.GIMS.values():
+            self.assertEqual(built_by_archive[disc.RESOURCE][leaf], expected_gims[leaf], leaf)
         # Verify seekmap.dat matches the built resource.dat layout.
-        built_first = {k: gpda.unzip(v) for k, v in gpda.walk(disc.read(disc.FIRST, self.iso))}
+        built_first = built_by_archive[disc.FIRST]
         built_res = disc.read(disc.RESOURCE, self.iso)
         where = {}
 
