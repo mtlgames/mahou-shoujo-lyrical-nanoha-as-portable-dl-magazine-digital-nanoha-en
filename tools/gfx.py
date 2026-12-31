@@ -1,10 +1,10 @@
 """gfx.py: the still images with Japanese lettering, redrawn in English (survey: docs/re/graphics.md).
 
-    python -X utf8 tools/gfx.py draw [NAME ..]     original art + English -> gfx/<name>.png (upright, as the player sees it)
+    python -X utf8 tools/gfx.py draw [NAME ..]     original art + English -> build/gfx/<name>.png (upright, as the player sees it)
     python -X utf8 tools/gfx.py sheet OUT.png [NAME ..] [--zoom 2]   original left, what the build stores right
-    python -X utf8 tools/gfx.py check              gfx/ is current, changes stay inside the declared rects, files encode
+    python -X utf8 tools/gfx.py check              generated images stay inside the declared rects, files encode
 
-The build calls resource_edits() and disc_edits(), which read the committed PNGs. Fonts: docs/fonts.md."""
+The build calls resource_edits() and disc_edits(), which generate into gitignored build/gfx/ on demand. Fonts: docs/fonts.md."""
 import argparse
 import functools
 import io
@@ -20,7 +20,7 @@ import disc
 import gim
 import gpda
 
-GFX = disc.ROOT / "gfx"
+GFX = disc.ROOT / "build/gfx"
 FONTS = disc.ROOT / "fonts"
 SS = 4  # text is drawn this much larger, then reduced
 
@@ -50,8 +50,12 @@ RECTS = {
 
 @functools.cache
 def stored(name):
-    """The file the build writes for gfx/<name>.png."""
-    img = Image.open(GFX / f"{name}.png").convert("RGBA")
+    """The file the build writes for build/gfx/<name>.png (draws on demand)."""
+    path = GFX / f"{name}.png"
+    if not path.is_file():
+        GFX.mkdir(parents=True, exist_ok=True)
+        DRAW[name]().save(path)
+    img = Image.open(path).convert("RGBA")
     if name in PNGS:
         mode = Image.open(io.BytesIO(disc.read(PNGS[name]))).mode
         out = io.BytesIO()
@@ -392,15 +396,15 @@ def disc_edits():
 
 
 def problems(name):
+    old = np.array(original(name).convert("RGBA")).astype(int)
+    gen = np.array(DRAW[name]().convert("RGBA")).astype(int)
     path = GFX / f"{name}.png"
-    if not path.is_file():
-        return ["not drawn"]
-    old, new = (np.array(i.convert("RGBA")).astype(int) for i in (original(name), Image.open(path)))
+    new = np.array(Image.open(path).convert("RGBA")).astype(int) if path.is_file() else gen
     if old.shape != new.shape:
         return ["wrong size"]
     out = []
-    if np.abs(np.array(DRAW[name]()).astype(int) - new).max() > 2:
-        out.append("gfx/ differs from the generator: run gfx.py draw")
+    if path.is_file() and np.abs(gen - new).max() > 2:
+        out.append("build/gfx/ differs from the generator: run gfx.py draw")
     outside = np.ones(old.shape[:2], bool)
     for x0, y0, x1, y1 in RECTS[name]:
         outside[y0:y1, x0:x1] = False
@@ -451,7 +455,7 @@ def main():
     sub.add_parser("check")
     a = ap.parse_args()
     if a.cmd == "draw":
-        GFX.mkdir(exist_ok=True)
+        GFX.mkdir(parents=True, exist_ok=True)
         for n in a.names or DRAW:
             DRAW[n]().save(GFX / f"{n}.png")
             print(n)

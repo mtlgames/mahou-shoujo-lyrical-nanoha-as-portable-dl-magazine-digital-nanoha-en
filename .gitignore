@@ -1,5 +1,6 @@
 rom/
 build/
+gfx/
 work/
 dist/
 release/

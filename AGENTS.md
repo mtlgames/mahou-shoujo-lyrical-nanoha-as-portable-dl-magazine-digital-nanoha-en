@@ -14,7 +14,7 @@ Skill: translate-retro-game; `python tools/skill.py` prints its folder. Read its
 ## Paths
 - Original ISO: `rom/` (gitignored; SHA-1 in `rom.sha1`, checked by `tools/check_rom.py`; path constants in `tools/disc.py`).
 - Emulator: headless QA runs the machine-wide PPSSPPHeadless fork (`fetch_emu.py ppsspp-headless`, qa-4); the window build for playing is `tools/ppsspp/` (v2.0.2, gitignored). Settings that match real hardware: `tools/emu-config/ppsspp-hw.ini`. Savestates: `work/states/`.
-- Text: `script/`. Images: `tools/gfx.py` -> `gfx/`. Staff movie: `script/credits.tsv`, `tools/staff.py` (cached in `work/staff/`). Glossary: `glossary.md`. RE notes index: `docs/re/README.md`. Fonts and their licences: `docs/fonts.md`. Proof shots: `work/qa/shots/`; `docs/screenshots/` holds only the 4 project-page images.
+- Text: `script/`. Images: `tools/gfx.py` -> `build/gfx/` (gitignored). Staff movie: `script/credits.tsv`, `tools/staff.py` (cached in `work/staff/`). Glossary: `glossary.md`. RE notes index: `docs/re/README.md`. Fonts and their licences: `docs/fonts.md`. Proof shots: `work/qa/shots/`; `docs/screenshots/` holds only the 4 project-page images.
 
 ## Rulings
 - Edit source files (.py .json .tsv) only with the file-edit tool; scripts here read and analyse, never `.replace()` and write back.

@@ -4,13 +4,14 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import disc  # noqa: E402
 import gfx  # noqa: E402
 import staff  # noqa: E402
 
 
 class Graphics(unittest.TestCase):
+    @unittest.skipUnless(disc.ROM.is_file(), "no dump in rom/")
     def test_images(self):
-        self.assertEqual({p.stem for p in gfx.GFX.glob("*.png")}, set(gfx.DRAW))
         for name, found in gfx.all_problems().items():
             with self.subTest(name):
                 self.assertEqual(found, [])

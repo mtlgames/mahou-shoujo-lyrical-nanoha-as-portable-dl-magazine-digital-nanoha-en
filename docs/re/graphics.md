@@ -21,7 +21,7 @@ program.
 | - | `PSP_GAME/USRDIR/staff.pmf` | 480x272, 95.8 s, 29.97 fps | staff roll: white text over animated art, baked into the H.264 video (D3: English) |
 
 All of these are redrawn (phase 6). `python -X utf8 tools/gfx.py draw` makes the still images from the disc's art into
-`gfx/<name>.png` (upright). `gfx.py check` compares them with the generator, rejects any change outside the text areas and
+`build/gfx/<name>.png` (upright, gitignored). `gfx.py check` compares them with the generator, rejects any change outside the text areas and
 decodes what the build stores. `tools/staff.py` makes the movie from `script/credits.tsv`.
 
 ## How the originals are built (verified on the pixels)
