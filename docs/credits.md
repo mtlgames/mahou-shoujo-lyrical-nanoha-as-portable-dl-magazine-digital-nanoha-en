@@ -6,7 +6,9 @@ spelling is a reading by rule D2 (Hepburn). To correct one, edit the TSV and run
 **Known spellings** (codex named the work it knows each from; web search confirmed those marked *): Masaki Tsuzuki*, the
 eight voice actors, Kenzo Nagaoka, Akifumi Kaneko*, Hideki Sakamoto*, noisycroak*, Ichiro Ebisu*, Yasuhiro Fukaya, Yusuke
 Tomizawa, Shin Unozawa*. Tsuneharu Kamegai (亀谷 恒治): two web searches reported this kanji and spelling on MobyGames.
-The page itself refused automated reading, so this one is second-hand.
+The page itself refused automated reading, so this one is second-hand. KOBI Co., Ltd. (株式会社 広美): the company
+profile (`https://www.kobi.co.jp/about.html`) uses "KOBI co., ltd." and lists advertising and software production, and
+the sister game *The Battle of Aces* also credits 株式会社 広美.
 
 **Doubtful, other readings are common:**
 
@@ -19,7 +21,6 @@ The page itself refused automated reading, so this one is second-hand.
 | 7 | 土方 怜史 | Satoshi Hijikata | Reiji, Tsuchikata |
 | 7 | 長水 望 | Nozomi Nagamizu | Nozomu |
 | 7 | 森下 銕明 | Tetsuaki Morishita | |
-| 13 | 株式会社 広美 | Hiromi Co., Ltd. | Kobi (no English name found) |
 | 14 | 菊田 政仁 | Masahito Kikuta | Masahiro |
 | 15 | 田中 快 | Kai Tanaka | |
 | 15 | 田中 文啓 | Fumihiro Tanaka | |

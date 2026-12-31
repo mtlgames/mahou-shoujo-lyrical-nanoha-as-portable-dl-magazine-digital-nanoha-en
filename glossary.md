@@ -68,3 +68,5 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
   The label says "Birthday (M/D)".
 - 前の項目 / 次の項目 = Previous / Next, 決定する = Select, 戻る = Back, 詳細設定 = Details, 設定終了 = Finish,
   音量確認 = Listen (plays the alarm at the chosen volume).
+- Alarm pattern options: 平日(月～土) = Monday-Saturday, 休日(日、祝祭日) = Sundays/Holidays,
+  ボイス１ / ボイス２ / SE = Voice 1 / Voice 2 / Effect (Alarm Pattern row patched in-place to scale 0.78, voice at x392; D14, D15).

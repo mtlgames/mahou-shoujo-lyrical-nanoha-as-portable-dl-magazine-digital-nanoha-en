@@ -1,11 +1,16 @@
 """Width, argument, and record invariants for the marker and translated builds."""
+import contextlib
+import hashlib
+import io
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+import batches  # noqa: E402
 import insert  # noqa: E402
 import layout  # noqa: E402
 import marker  # noqa: E402
@@ -52,6 +57,20 @@ class Layout(unittest.TestCase):
             row = next(r for r in self.banks[bank] if r["id"] == key)
             with self.subTest(key=key), self.assertRaises(ValueError):
                 insert.encode(bank, row, bad)
+
+    def test_story_chapters_current(self):
+        manifest = ROOT / "work/qa/story/manifest.tsv"
+        if not manifest.is_file():
+            self.skipTest("no story-pass manifest in work/qa/story/")
+        rows = [line.split("\t") for line in manifest.read_text("utf-8").splitlines() if line.strip()]
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc = batches.chapters(ROOT / "docs/synopsis.md", out)
+            self.assertEqual(rc, 0)
+            fresh = {p.name: hashlib.sha1(p.read_bytes()).hexdigest() for p in out.glob("*.txt")}
+            recorded = {Path(path).name: sha1 for _, path, sha1, *_ in rows}
+            self.assertEqual(fresh, recorded)
 
 
 if __name__ == "__main__":

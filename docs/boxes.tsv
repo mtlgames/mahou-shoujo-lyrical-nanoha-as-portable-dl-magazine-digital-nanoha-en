@@ -4,9 +4,9 @@ dialog	px	509	work/qa/marker/save_prompt.png	Stored breaks. 9 lines with two par
 issue	px	252	work/qa/marker/load_failed.png	One line substituted for %s. Also check the surrounding dialog.
 guide	px	72	work/qa/marker/menu_clock.png	One line. Confirm starts at x417. Clock guides also tested.
 guide_item	px	88	work/qa/marker/menu_clock.png	Previous and next. Starts at x97. The next icon is at x173 (slash at x160 on clock pages).
-clock	px	144	work/qa/marker/clock_settings.png	One line starting at x228. Voice follows at x369.
+clock	px	184	work/qa/marker/clock_settings.png	One line starting at x228 (scale 0.78 on Alarm Pattern). Voice follows at x392.
 unit	px	36	work/qa/marker/clock_settings.png	One line after two digits. x257 to next digit at x289.
-voice	px	108	work/qa/marker/clock_settings.png	One line starting at x369. Stay inside x470.
+voice	px	84	work/qa/marker/clock_settings.png	One line starting at x392 at scale 0.78. Stay inside x467 with highlight and arrow.
 numeric	px	18	work/qa/marker/clock_settings.png	One symbol per digit position.
 confirm	px	198	work/qa/marker/need_data_movie.png	One line beside Circle below the message.
 choice	px	54	work/qa/marker/save_prompt.png	One line per option. Separate with [p].

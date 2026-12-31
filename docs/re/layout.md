@@ -44,6 +44,10 @@ Give it its own line by starting 41 and 46 with a break. The actual names aren't
   description are drawn at different scales.
 - "Previous" and "Next" have their own group, `guide_item` (88 px): they start at x97, before the next
   icon at x173. The Confirm label keeps the narrower `guide` limit.
+- ClockOption's Alarm Pattern row (`tools/insert.py`, `CLOCK_PATCH`) is patched in-place in `EBOOT.BIN`: both the
+  pattern value (`x=228`) and voice value (`x=370 -> 392`) and their selection boxes (`x=227`, `x=369 -> 391`) scale
+  from `0.85f` to `0.78f` (`0x7a9a0`, `0x7a9ec`, `0x7aa04`, `0x7ac1c`, `0x7ac90`, `0x7acbc`). This raises `clock`
+  to 184 px and sets `voice` to 84 px without shifting any code addresses.
 - The JSON IDs are zero-based. A marker like `[63]` is `utf16_063`. For `warp.py view` add one.
   The ELF marker uses the last four hex digits of the file offset. The two tiny slots use
   `[B]` and `[.]`. Date and time suffixes 102, 103, 105 and 106 use `[i]`, `[j]`, `[l]` and

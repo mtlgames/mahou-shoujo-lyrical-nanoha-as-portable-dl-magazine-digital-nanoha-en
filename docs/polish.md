@@ -1,2 +1,4 @@
 - [ ] utf16_135–136 - Corrupted data or invalid license for a numbered magazine issue - “Volume” introduces a second naming convention alongside the established “Issue” terminology. Suggested EN: “The data for Issue %d is corrupted.” / “The license for Issue %d is invalid.”
 - [ ] `elf_1294b8` - Press L or Circle after rotating the PSP - Capitalization of “Button” differs from “HOME button” in `elf_128b44` - `Hold the PSP vertically with the[p]left edge of the screen down.[p]Then press the L button or[p]the Circle button.`
+- [ ] `elf_129d74` - `%sの[n]%sが存在しません` - “%s not found.” is a fragment under the system-message style rule (`work/review/r_batch.md`) - `%s:[n]%s is missing.` (22 bytes, fits the 23-byte slot)
+- [ ] `utf16_016` - ボタンを押してください (press a button) - "the button" suggests a particular button the message never names. If no button icon is drawn beside it, use `Press a button` (verify against `need_data_movie.png`: a Circle button icon is drawn beside it).

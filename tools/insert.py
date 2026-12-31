@@ -1,12 +1,30 @@
 """Build disc edits for the four script banks from a mapping of text IDs to strings."""
 import json
 import re
+import struct
 from tempfile import TemporaryDirectory
 from pathlib import Path
 
 import disc
 import extract
 import sfo
+
+# In-place EBOOT layout patch for ClockOption's Alarm Pattern row (docs/re/program.md, docs/re/layout.md):
+# scales both columns (pattern and voice/effect) and their selection boxes from 0.85f (0x3f59999a) to 0.78f
+# (0x3f47ae14), and shifts the voice column from x=370 (0x172) to x=392 (0x188) (box x=369 -> 391) so full
+# weekday ranges ("Monday-Saturday", "Sundays/Holidays") fit beside "Voice 1"/"Voice 2"/"Effect".
+CLOCK_PATCH = (
+    (0x7A9F4, 0x3C023F59, 0x3C023F47),  # 0x7a9a0: lui v0, 0.78f (Alarm Pattern text scale)
+    (0x7A9F8, 0x3442999A, 0x3442AE14),  # 0x7a9a4: ori v0, 0.78f
+    (0x7AA40, 0x3C023F59, 0x3C023F47),  # 0x7a9ec: lui v0, 0.78f (Voice text scale)
+    (0x7AA44, 0x3442999A, 0x3442AE14),  # 0x7a9f0: ori v0, 0.78f
+    (0x7AA58, 0x24060172, 0x24060188),  # 0x7aa04: addiu a2, zero, 392 (Voice text x)
+    (0x7AC70, 0x3C023F59, 0x3C023F47),  # 0x7ac1c: lui v0, 0.78f (Alarm Pattern highlight scale)
+    (0x7AC74, 0x3442999A, 0x3442AE14),  # 0x7ac20: ori v0, 0.78f
+    (0x7ACE4, 0x3C023F59, 0x3C023F47),  # 0x7ac90: lui v0, 0.78f (Voice highlight scale)
+    (0x7ACE8, 0x3442999A, 0x3442AE14),  # 0x7ac94: ori v0, 0.78f
+    (0x7AD10, 0x24420171, 0x24420187),  # 0x7acbc: addiu v0, v0, 391 (Voice highlight x)
+)
 
 
 def encode(bank, row, value):
@@ -69,6 +87,11 @@ def edits(src, banks, values, resource=None):
         crlf = "\r\n".encode(extract.ENCODING[bank])
         files[path] = crlf.join(encode(bank, r, values.get(r["id"], r["jp"])) for r in banks[bank])
     elf = bytearray(src["program"])
+    for off, want, repl in CLOCK_PATCH:
+        got, = struct.unpack_from("<I", elf, off)
+        if got != want:
+            raise ValueError(f"EBOOT patch at {off:#x}: expected {want:#010x}, got {got:#010x}")
+        struct.pack_into("<I", elf, off, repl)
     for r in banks["program"]:
         if r["status"] == "data":
             continue
