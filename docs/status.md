@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 7. Insert, fit, check. Phases 0 through 6 passed on 2026-12-29.
+- **Phase:** 8. QA in the emulator. Phases 0 through 7 passed on 2026-12-31.
 - **Done:**
   - Repo wired: check, pre-commit hook, `rom.sha1`, PPSSPP headless (qa-4) and window build (v2.0.2). Smoke route
     `tools/routes/boot.txt`: cold boot -> main menu.
@@ -24,29 +24,57 @@ Updated at the end of every session. Keep it to what the next session needs; his
   - All 196 strings are in English (`・` at 0x12a480 stays, `script/keep_jp.txt`). Patched ClockOption's Alarm Pattern
     row in-place (`tools/insert.py`, `CLOCK_PATCH`: scale `0.85 -> 0.78`, voice column `x=370 -> 392`) so full weekday
     names ("Monday-Saturday", "Sundays/Holidays") fit beside "Voice 1" / "Voice 2" / "Effect" (D14, D15), verified in
-    PPSSPP across all options and selection states. Story pass (`docs/synopsis.md`) and fixes re-reviewed by
-    `claude:claude-sonnet-5-6`: no Critical or Important left. Verdicts in `work/qa/story/`. `tests/test_layout.py`
-    checks chapter exports against `work/qa/story/manifest.tsv`.
+    PPSSPP across all options and selection states.
   - Nine images redrawn (`tools/gfx.py` -> `gfx/`) and the staff movie (`script/credits.tsv`, `tools/staff.py`, Card 13
     updated to `KOBI Co., Ltd.` per `https://www.kobi.co.jp/about.html` and re-reviewed by `claude:claude-sonnet-5-6`).
     Method: `docs/re/graphics.md`. Name readings: `docs/credits.md`.
-  - `build.py` already inserts text, images and movie. All 19 scenes were toured on an English build: no overflow, and
-    the blank date and time units and "Previous" fit. That was the agent's own look, not the phase 8 gate. That build
-    had the original staff movie. The full build passed smoke, and `staff_roll` plays the English movie on it.
-- **Next (phase 7):** set the phase's `check`. Tick the notes in `docs/polish.md`: apply fixes with `batches.py fix`,
-  then run `chapters`, `qa_gate.py init` and a new story pass for any changed chapter. Add a `romdiff.py` check that
-  only the intended files change on the disc.
+  - Phase 7 complete: applied all polish fixes (`utf16_135`, `utf16_136`, `elf_1294b8`, `elf_129d74`, `elf_128b44`),
+    verified `utf16_016` has a Circle icon drawn beside it (`need_data_movie.png`), ticked all items in `docs/polish.md`,
+    re-exported chapters and re-reviewed both changed chapters with `claude:claude-sonnet-5-6` (`ok`, 0 Critical/Important,
+    `qa_gate.py check work/qa/story/manifest.tsv work/qa/story/verdicts --polish docs/polish.md` passed). Added
+    `insert.patch_elf` write logging and `tests/test_build.py`: builds a fresh ISO into a temp dir and verifies
+    `romdiff.py` on the disc (only the 8 intended files, their directory records and PVD volume size change) and on the
+    decrypted `EBOOT.ELF` via write log (only `CLOCK_PATCH` + 54 program slots), `~PSP` signing, decoded `first.dat` /
+    `resource.dat` leaves + `seekmap.dat`, `PARAM.SFO`/PNG/PMF assets, and zero leftover Japanese in built text.
+    Rebuilt `build/digital_nanoha_en.iso` (142,682,112 bytes, sha1 `1a88039737d1b245befca5866f6413f876af0cb9`); passed
+    `tools/check.py` (28 tests + lint), `tools/staff.py check` and `emu.py --smoke` (3.8 s).
+- **Next (phase 8):** formal visual-QA tour in the emulator on `build/digital_nanoha_en.iso`, covering both the 19
+  disc-only scenes and the newly unlocked addon screens (`--memstick work/addons/memstick`), contact sheets / zoomed
+  box crops / redrawn graphics shots, `inkbox.py` on choices/centred boxes, `textcover.py`, and independent visual-QA
+  verdicts (`qa_gate.py check work/qa/manifest.tsv work/qa/verdicts`) via `claude:claude-sonnet-5-6`.
 - **Memory:** other jobs share this machine. `tools/staff.py build` failed twice when memory ran out. Run it alone.
   It takes about 3 minutes and only runs when the credits or its code change.
 - **Later:**
-  - Phase 7/8: a changed EBOOT moves the code addresses in `warp.py` (`GATES`, `SET_STATE`) and `scenes.tsv` only if
+  - Phase 8: a changed EBOOT moves the code addresses in `warp.py` (`GATES`, `SET_STATE`) and `scenes.tsv` only if
     code is added or removed; in-place string edits don't.
-- **Not reachable without downloaded magazine data:** the running clock, Bind Breaker stages and `char_name` art,
-  movie and theme lists. Check strings in the viewer and art by texture. The disc-only debug route opens the
-  Clock Settings page. Firmware UI and the sister game's append data remain outside this tour.
+- **Magazine data (in `rom/`):** the owner added all seven `.7z` addon archives in `rom/` (`Junbi-Gou` -> `NPJH00027`,
+  `Dai-1-Gou`..`Dai-6-Gou` -> `NPJH00032`..`NPJH00037`, gitignored). Extracted once (nothing executed, gitignored) and
+  installed as real directories in `work/addons/memstick/PSP/GAME/<id>/` (one copy on disk; do not use Windows junctions
+  with PPSSPPHeadless). All `.edat` files (`DLRESOURCE.edat`, `MAP.edat`, `MOVIE*.edat`) are already decrypted (plain
+  GPDA, gzipped seekmap, plain PMF); both the unpatched ISO and `build/digital_nanoha_en.iso` open them with **no
+  license errors**.
+  - **Previously locked screens verified on `build/digital_nanoha_en.iso`** (`work/addons/en_*`): Nanoha Vinette Clock
+    title (`vine_title`: Start / Controls / Exit), Controls page (`vine_help`), Clock Settings + confirm prompt, Vinette
+    Settings (`Room`, `Mode`, `Event`, `Main Outfit`, `Second Outfit`), live running 3D clock, Bind Breaker Character
+    Select (`Nanoha`, `Shamal`, `Reinforce` — longest name fits cleanly inside the arrows) + Stage Select + live stage
+    gameplay, Movies list (`1/22`), and Custom Themes list (`1/7`) + real theme install prompt (`『雪のランデブー』`). No
+    English overflow or art glitches found; include these screens in Phase 8's formal visual-QA tour.
+  - **Japanese content inside the 7 addons** (not translated yet; awaiting owner's decision):
+    - **281 player-facing text strings:** `dlclock.dat/text.dat/clothes.csv` (28 lines: 4/issue — character, outfit 1,
+      room, outfit 2), `dlclock.dat/text.dat/event.csv` (210 event titles: 30/issue), `dlcustomtheme.dat/text.ptf` (14
+      UTF-16LE strings: 7 theme titles + 7 multi-line descriptions), `dlnews.dat/text.txt` (22 UTF-16LE movie captions:
+      1+3+4+6+3+3+2), and `PARAM.pbp` SFO `TITLE` (7 XMB titles). (`Scene.csv` has 2,064–3,104 lines/issue of internal
+      choreography keywords, not player-facing prose.)
+    - **Pictures, themes and media:** 77 GIMs in `DLRESOURCE.edat` (11/issue: Bind Breaker character/hit/select art
+      carrying only the existing magazine logo that stays per D5; no new UI text panels), 7 `PARAM.pbp` XMB image sets
+      (`ICON0.PNG`, `PIC0.PNG` with Japanese issue descriptions, `PIC1.PNG` with issue badge + `©なのはA's PROJECT`),
+      7 `.ptf` custom theme files, 22 voiced Japanese PMF movies (`MOVIE*.edat`), and 119–135 `.ahx` voice clips/issue.
+- **Not reachable without external software:** PSP firmware UI and the sister game's append data remain outside this tour.
 - **Open bugs:** none in the build.
 - **Not checked:** keyboard input in the PPSSPP window (`tools/ppsspp/`), because the run is unattended. Whether the
   voice clips play with text on screen.
 - **Waiting on the user:** (none of these stops the work)
-  - Do you have the downloaded magazine data (準備号 to 第六号)? Without it the screens above stay closed.
+  - The 7 downloaded magazine addons open cleanly and hold 281 player-facing Japanese strings, 7 `PARAM.pbp` XMB image
+    sets (`PIC0`/`PIC1`) and 22 voiced PMF movies (details above). Should we keep this patch scoped to the Catalog Binder
+    UMD only, or also patch the addon data later?
   - Some staff names are likely readings, not known ones (`docs/credits.md`). Do you know any of them?

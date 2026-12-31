@@ -28,3 +28,5 @@
 - translation.md §Story pass: `chapters` listed debug records as empty English. This repo's `story()` skips `status: data`.
 - pipeline.md §Width gate — `boxes.py` takes headerless rows or a commented header. It skips numeric checks
   for `px` groups. The project must measure both Japanese and English itself.
+- platform-psp.md: on Windows, PPSSPPHeadless hangs (`debugger port never opened`) when `PSP/GAME/<id>` folders
+  inside `--memstick` are NTFS directory junctions; use real directories instead.

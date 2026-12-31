@@ -75,7 +75,36 @@ def signed(elf):
         return program.read_bytes()
 
 
-def edits(src, banks, values, resource=None):
+def patch_elf(orig_elf, program_rows, values, writes=None):
+    """Apply CLOCK_PATCH and program string edits to orig_elf, logging (off, orig, new, writer) if writes is given."""
+    elf = bytearray(orig_elf)
+
+    def put(off, want, repl, writer):
+        got = orig_elf[off:off + len(want)]
+        if got != want:
+            raise ValueError(f"EBOOT patch at {off:#x} ({writer}): expected {want.hex()}, got {got.hex()}")
+        if writes is not None:
+            writes.append((off, want, repl, writer))
+        elf[off:off + len(repl)] = repl
+
+    for off, want, repl in CLOCK_PATCH:
+        put(off, struct.pack("<I", want), struct.pack("<I", repl), f"CLOCK_PATCH@{off:x}")
+    for r in program_rows:
+        if r["status"] == "data":
+            continue
+        data = encode("program", r, values[r["id"]])
+        start, size = r["offset"], r["max"] + 1
+        original = encode("program", r, r["jp"])
+        put(start, original.ljust(size, b"\0"), data.ljust(size, b"\0"), r["id"])
+    return bytes(elf)
+
+
+def format_writes(writes):
+    """Format write tuples for romdiff.py --writes."""
+    return "".join(f"{off:X} {want.hex()} {repl.hex()} {writer}\n" for off, want, repl, writer in writes)
+
+
+def edits(src, banks, values, resource=None, writes=None):
     """{path in the image: new bytes}. resource: more edits to resource.dat, {leaf path: unpacked bytes}."""
     import build
 
@@ -86,21 +115,7 @@ def edits(src, banks, values, resource=None):
     for bank, path in extract.MEMBERS.items():
         crlf = "\r\n".encode(extract.ENCODING[bank])
         files[path] = crlf.join(encode(bank, r, values.get(r["id"], r["jp"])) for r in banks[bank])
-    elf = bytearray(src["program"])
-    for off, want, repl in CLOCK_PATCH:
-        got, = struct.unpack_from("<I", elf, off)
-        if got != want:
-            raise ValueError(f"EBOOT patch at {off:#x}: expected {want:#010x}, got {got:#010x}")
-        struct.pack_into("<I", elf, off, repl)
-    for r in banks["program"]:
-        if r["status"] == "data":
-            continue
-        data = encode("program", r, values[r["id"]])
-        start, size = r["offset"], r["max"] + 1
-        original = encode("program", r, r["jp"])
-        if elf[start:start + size] != original.ljust(size, b"\0"):
-            raise ValueError(f"{r['id']}: not zero padded")
-        elf[start:start + size] = data.ljust(size, b"\0")
+    elf = patch_elf(src["program"], banks["program"], values, writes=writes)
     title = values["sfo_TITLE"]
     encode("sfo", banks["sfo"][0], title)
     return {**build.archives(files, resource or {}), disc.EBOOT: signed(elf),
