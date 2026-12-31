@@ -82,21 +82,23 @@ Updated at the end of every session. Keep it to what the next session needs; his
     (`addon_clock_vinette/sheet`, `0` issues), and re-ran `python -X utf8 tools/release.py --version 1.0 --force`
     (exit 0: `build/digital_nanoha_en.iso` 142,682,112 bytes sha1 `4281f1a395032acec43df8b7b286ef9284642f55`,
     `release/Digital_Nanoha_EN_v1.0.xdelta` 13,004,676 bytes sha1 `001ad8a67db64ae8fe0b1cd2f20069ef85d3f29e`,
-    `release/Digital_Nanoha_EN_v1.0.zip` 13,008,708 bytes sha1 `0907adb78c4aeb5d872fd413c0facea8d1bc1abe`, `37/37`
-    tests + `533/533` lint, smoke 2.9 s, `jp_left` 0, `qa_gate` 30/30 + 3/3 ok, `patchaudit` ok).
-- **Next:** ready for owner review, real-hardware PSP/Vita verification if available, and publishing (`gh release
-  create` is left to the owner).
+    `release/Digital_Nanoha_EN_v1.0.zip` 13,009,023 bytes sha1 `79420642eb0f7012b162013309fee94502b838cd`, `37/37`
+    tests + `533/533` lint, smoke 2.1 s, `jp_left` 0, `qa_gate` 30/30 + 3/3 ok, `patchaudit` ok).
+- **Next:** publish v1.0 release and clean up temporary workspace files (`rom/`, `release/`, and mirror backup stay).
 - **Memory:** other jobs share this machine. `tools/staff.py build` failed twice when memory ran out. Run it alone.
   It takes about 3 minutes and only runs when the credits or its code change.
 - **Later:**
   - Phase 8: a changed EBOOT moves the code addresses in `warp.py` (`GATES`, `SET_STATE`) and `scenes.tsv` only if
     code is added or removed; in-place string edits don't.
 - **Magazine data (in `rom/`):** the owner added all seven `.7z` addon archives in `rom/` (`Junbi-Gou` -> `NPJH00027`,
-  `Dai-1-Gou`..`Dai-6-Gou` -> `NPJH00032`..`NPJH00037`, gitignored). Extracted once (nothing executed, gitignored) and
-  installed as real directories in `work/addons/memstick/PSP/GAME/<id>/` (one copy on disk; do not use Windows junctions
-  with PPSSPPHeadless). All `.edat` files (`DLRESOURCE.edat`, `MAP.edat`, `MOVIE*.edat`) are already decrypted (plain
-  GPDA, gzipped seekmap, plain PMF); both the unpatched ISO and `build/digital_nanoha_en.iso` open them with **no
-  license errors**.
+  `Dai-1-Gou`..`Dai-6-Gou` -> `NPJH00032`..`NPJH00037`, gitignored). To re-extract them into
+  `work/addons/memstick/PSP/GAME/<id>/` after cleanup (real directories, no Windows junctions):
+  `mkdir -p work/addons/memstick/PSP/GAME` then for each `rom/*Addon*.7z` run
+  `tar -xf "<archive>.7z" -C work/addons/memstick/PSP/GAME` (PowerShell:
+  `New-Item -ItemType Directory -Force work/addons/memstick/PSP/GAME; Get-ChildItem rom/*.7z | ForEach-Object { tar -xf $_.FullName -C work/addons/memstick/PSP/GAME }`),
+  then verify with `python -X utf8 tools/addons.py identity`. All `.edat` files (`DLRESOURCE.edat`, `MAP.edat`,
+  `MOVIE*.edat`) are already decrypted (plain GPDA, gzipped seekmap, plain PMF); both the unpatched ISO and
+  `build/digital_nanoha_en.iso` open them with **no license errors**.
   - **Previously locked screens verified on `build/digital_nanoha_en.iso`** (`work/addons/en_*`): Nanoha Vinette Clock
     title (`vine_title`: Start / Controls / Exit), Controls page (`vine_help`), Clock Settings + confirm prompt, Vinette
     Settings (`Room`, `Mode`, `Event`, `Main Outfit`, `Second Outfit`), live running 3D clock, Bind Breaker Character
@@ -116,7 +118,7 @@ Updated at the end of every session. Keep it to what the next session needs; his
     events, main/second outfits) + live 3D running clock, all 22 Movie captions, and all 7 Custom Themes + install,
     complete, and overwrite prompts. Packaged and verified all **21 per-file xdelta3 patches**
     (`release/Digital_Nanoha_Addons_EN_v1.0/` and `release/Digital_Nanoha_Addons_EN_v1.0.zip`, 1,374,334 bytes, sha1
-    `f1876a658f8005d06cb3ce4ec61e1c9e349aee35`) by re-applying every `.xdelta` to a fresh copy of the decrypted
+    `7a7270c4a57fdeef8d7b24e90ab1a63878f420ce`) by re-applying every `.xdelta` to a fresh copy of the decrypted
     originals and comparing bytes and hashes. Left in Japanese by scope/decision: the 22 PMF movies (`MOVIE*.edat`,
     no subtitles), `.ahx` voice clips, 7 `.ptf` theme payload binaries, `Scene.csv` internal keywords, and original
     Japanese logos on art/GIMs (D5, D9).

@@ -13,7 +13,7 @@ dump of the Japanese UMD image. Do not share pre-patched ISOs.
 | Menus, descriptions, settings, system and save messages | 100% English (196 strings; `・` joining downloaded Japanese addon names stays) |
 | Title copyright, menus, controls, help pages, character names and XMB pictures | Redrawn in English (original Japanese logos stay) |
 | Staff roll movie (`staff.pmf`, 19 cards) | Redrawn in English; some staff names are likely Hepburn readings (see `docs/credits.md` in the repo) |
-| Separately distributed magazine addons (7 PlayStation Store issues) | Out of scope for this UMD patch; if installed on the Memory Stick, addon text stays Japanese while all Catalog Binder UI around it is English |
+| Separately sold magazine issues (7 optional PlayStation Store addons) | Covered by their own optional patch archive (`Digital_Nanoha_Addons_EN_v1.0.zip`: all 281 strings and 21 `PARAM.pbp` images); the 22 movies and voice clips stay Japanese |
 
 ## How to patch
 
@@ -44,10 +44,12 @@ xdelta3 -d -s "Mahou Shoujo Lyrical Nanoha As Portable - DL Magazine Digital Nan
 
 ## Known issues
 
-- Downloaded magazine addon packages (`NPJH00027`, `NPJH00032`–`NPJH00037`) are separate from the Catalog Binder UMD
-  and remain in Japanese when installed on the Memory Stick (character/room/outfit/event names in Vinette Settings,
-  movie captions, custom theme titles/descriptions). All Catalog Binder menus, guides and prompts around them are in
-  English.
+- The 7 separately sold magazine issues (`NPJH00027`, `NPJH00032`–`NPJH00037`) are optional and have their own
+  per-file xdelta3 patches in `Digital_Nanoha_Addons_EN_v1.0.zip` (covering Vinette character/room/outfit/event names,
+  movie captions, custom theme titles/descriptions, and `PARAM.pbp` titles and pictures). You need your own copies of
+  the issues, and those patches apply to already-decrypted files matching the hashes in that zip's README. Without the
+  issue patches, installed issues remain in Japanese while all Catalog Binder menus, guides and prompts around them are
+  in English. The 22 movies and voice clips stay Japanese.
 - Original Japanese logos (`DLマガジン デジタルなのは`, `なのヴィネ`, `バインドブレイカー`) are kept as artwork, and
   `"BUDDIST FESTIVAL"` on the holiday banner is the original game's own English graphic.
 - Some staff names in the English staff roll movie are likely Hepburn readings where no official English credit was

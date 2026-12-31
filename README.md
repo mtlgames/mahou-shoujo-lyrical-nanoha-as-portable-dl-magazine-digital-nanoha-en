@@ -9,6 +9,10 @@ no game data you can play; you need your own unmodified dump of the Japanese gam
 **Found a bug?** [Report it](../../issues/new/choose): untranslated text, typos, overflow, crashes. Attaching a savestate
 helps most.
 
+| ![Title screen](docs/screenshots/01-title.png) | ![Main menu](docs/screenshots/02-menu.png) |
+|---|---|
+| ![Clock settings](docs/screenshots/03-clock-settings.png) | ![Controls](docs/screenshots/04-controls.png) |
+
 ## Translation status
 
 | Part | Status |
@@ -16,18 +20,20 @@ helps most.
 | Menus, descriptions, settings, system and save messages | Translated, reviewed and verified in-game (196 strings; `・` joining downloaded Japanese addon names stays) |
 | Title copyright, menus, controls, help pages, character names and XMB pictures | Redrawn in English and verified in-game (original Japanese logos stay) |
 | Staff roll movie (`staff.pmf`, 19 cards) | Redrawn in English and verified in-game; some staff names are [likely readings](docs/credits.md) |
-| Separately distributed magazine addons (7 PlayStation Store issues) | Text (281 strings) and XMB `PARAM.pbp` pictures (21 PNGs) translated, reviewed, verified in PPSSPP and packaged as per-file xdelta3 patches (the 22 movies and voice clips stay Japanese) |
+| Separately distributed magazine addons (7 PlayStation Store issues, optional) | Text (281 strings) and XMB `PARAM.pbp` pictures (21 PNGs) translated, reviewed, verified in PPSSPP and packaged as per-file xdelta3 patches in `Digital_Nanoha_Addons_EN_v1.0.zip`; the 22 movies and voice clips stay Japanese |
 
 ## Playing notes and known issues
 
 - **Tested in PPSSPP only:** verified in PPSSPP (v2.0.2 and headless qa-4) with clean hardware settings (`~PSP`-signed
   `EBOOT.BIN`, no texture packs or cheats). Not yet tested on real PSP or PS Vita (Adrenaline) hardware.
 - **Cold boot only:** always cold-boot the patched ISO; do not load savestates created on the unpatched Japanese image.
-- **Downloaded magazine addons:** the 7 separate PlayStation Store addon packages (`NPJH00027`, `NPJH00032`–`NPJH00037`)
-  have their own per-file xdelta3 patches (built via `tools/addons.py patch`) covering all 281 player-facing strings
-  (Vinette character/room/outfit/event names, movie captions, custom theme titles/descriptions, XMB titles) and all 21
-  `PARAM.pbp` images (`ICON0`/`PIC0`/`PIC1`). Players need their own already-decrypted copies of the issues; the 22
-  voiced PMF movies and voice clips stay Japanese, and real PSP hardware has not been tested.
+- **Downloaded magazine addons (optional):** the 7 separately sold PlayStation Store magazine issues (`NPJH00027`,
+  `NPJH00032`–`NPJH00037`) are optional and have their own per-file xdelta3 patches (`Digital_Nanoha_Addons_EN_v1.0.zip`,
+  built via `tools/addons.py patch`) covering all 281 player-facing strings (Vinette character/room/outfit/event names,
+  movie captions, custom theme titles/descriptions, XMB titles) and all 21 `PARAM.pbp` images (`ICON0`/`PIC0`/`PIC1`).
+  Players need their own copies of the issues, and the issue patches target already-decrypted files matching the hashes
+  listed in the addon README (and `addons.sha1`). The 22 voiced PMF movies and voice clips stay Japanese, and real PSP
+  or PS Vita hardware has not been tested.
 - **Original art and sister-game metadata:** original Japanese logos stay as artwork; `"BUDDIST FESTIVAL"` on the
   holiday banner is the original game's own English graphic; append-data save strings for *The Battle of Aces*
   (`ULJS00241`) are translated in the table but unreachable without that game.
@@ -49,7 +55,7 @@ An unmodified Japanese UMD dump (`NPJH-00031`, v1.01) is required (`rom.sha1` en
 |---|---|
 | `build.py` | Builds the English image from your dump. |
 | `script/` | Original text and translation fields, and the staff roll (`credits.tsv`). [Text format and coverage](docs/re/text.md). |
-| `gfx/`, `fonts/` | The redrawn images and the fonts they use. |
+| `fonts/` | Fonts used for redrawn graphics and credits (`tools/gfx.py` and `tools/addons_gfx.py` generate images into gitignored `build/`). |
 | `glossary.md` | Binding names, terms and style rules. |
 | `tools/` | Python tools the build uses, release packaging (`tools/release.py`), and QA helpers. |
 | `tests/` | unittest suite (tests that need the dump skip when it is absent). |
