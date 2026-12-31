@@ -16,3 +16,9 @@ scripts: program.json utf8.json sfo.json
 
 Save and load prompts, data install messages, issue names used inside other lines, and the titles the PSP's own menu
 shows. Plain system wording.
+
+## Magazine addons
+scripts: addons/*.json
+
+The seven downloadable magazine issues (Preview and Issues 1 through 6): Vinette Settings character, outfit, room and
+event names, custom theme titles and descriptions, movie list captions, and the XMB issue titles in PARAM.pbp.

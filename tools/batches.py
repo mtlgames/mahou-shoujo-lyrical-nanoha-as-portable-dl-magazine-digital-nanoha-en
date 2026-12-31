@@ -32,6 +32,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+import addons
 import insert
 import layout
 
@@ -131,7 +132,17 @@ def entry_key(entry):
     return known[1] if known and known[0] is entry else entry["id"]
 
 
+def is_addon(entry):
+    return "issue" in entry
+
+
 def limit_label(entry):
+    if is_addon(entry):
+        box = entry["box"]
+        if box == "addon_movie":
+            return f"addon_movie title {addons.LIMITS['addon_movie_title']} px / body {addons.LIMITS['addon_movie_body']} px"
+        unit = "bytes" if box == "xmb" else "px"
+        return f"{box} {addons.LIMITS[box]} {unit}"
     g = layout.group(entry)
     unit = "bytes" if g in layout.METADATA else "px"
     return f"{g} {layout.limits()[g]} {unit}" + (f", {entry['max']} bytes" if entry.get("max") else "")
@@ -152,17 +163,28 @@ def bank_of(entry):
 
 
 def width_problems(entry, en):
-    """Pixel and line limits of the box (tools/layout.py), then the byte slot and printf arguments (tools/insert.py).
-    Split messages and %s names are measured joined, with the other part's English from script/ or work/tl."""
+    """Pixel and line limits of the box (tools/layout.py or tools/addons.py), then byte slot and printf arguments."""
     if not entry.get("id"):
         return []
     out, rows = [], [e for _, _, entries in docs() for e in entries if e["status"] != "data"]
     unmerged = {k: v for p in existing() for k, v in read_out(p.stem)}
     values = {r["id"]: r.get("en") or unmerged.get(r["id"]) or r["jp"] for r in rows}
     values[entry["id"]] = en
+    if is_addon(entry):
+        try:
+            addons.encode_row(entry, en)
+            char_name = None
+            if entry["box"] == "addon_outfit":
+                cid = f"{entry['issue']}_clothes_0"
+                char_name = values.get(cid)
+            addons.measure_row(entry, en, char_name=char_name)
+        except ValueError as e:
+            out.append(str(e))
+        return out
+    base_rows = [r for r in rows if not is_addon(r)]
     try:
         insert.encode(bank_of(entry), entry, en)
-        for row, text in layout.display(rows, values, only={entry["id"]}):
+        for row, text in layout.display(base_rows, values, only={entry["id"]}):
             layout.measure_row(row, text)
     except ValueError as e:
         out.append(str(e))
@@ -171,11 +193,14 @@ def width_problems(entry, en):
 
 def whole_script(entries):
     """Every string as the build inserts it, or the first line that does not fit."""
-    rows = [e for e in entries.values() if e["status"] != "data"]
+    base_rows = [e for e in entries.values() if e["status"] != "data" and not is_addon(e)]
+    addon_rows = [e for e in entries.values() if e["status"] != "data" and is_addon(e)]
     try:
-        layout.measure(rows, {r["id"]: r.get("en") or r["jp"] for r in rows})
-        for r in rows:
+        layout.measure(base_rows, {r["id"]: r.get("en") or r["jp"] for r in base_rows})
+        for r in base_rows:
             insert.encode(bank_of(r), r, r.get("en") or r["jp"])
+        if addon_rows:
+            addons.measure_all(addon_rows, {r["id"]: r.get("en") or r["jp"] for r in addon_rows})
     except ValueError as e:
         return [str(e)]
     return []

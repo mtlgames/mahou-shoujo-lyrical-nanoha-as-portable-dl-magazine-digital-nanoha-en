@@ -91,24 +91,29 @@ Updated at the end of every session. Keep it to what the next session needs; his
     Select (`Nanoha`, `Shamal`, `Reinforce` — longest name fits cleanly inside the arrows) + Stage Select + live stage
     gameplay, Movies list (`1/22`), and Custom Themes list (`1/7`) + real theme install prompt (`『雪のランデブー』`). No
     English overflow or art glitches found; include these screens in Phase 8's formal visual-QA tour.
-  - **Japanese content inside the 7 addons** (not translated yet; awaiting owner's decision):
-    - **281 player-facing text strings:** `dlclock.dat/text.dat/clothes.csv` (28 lines: 4/issue — character, outfit 1,
-      room, outfit 2), `dlclock.dat/text.dat/event.csv` (210 event titles: 30/issue), `dlcustomtheme.dat/text.ptf` (14
-      UTF-16LE strings: 7 theme titles + 7 multi-line descriptions), `dlnews.dat/text.txt` (22 UTF-16LE movie captions:
-      1+3+4+6+3+3+2), and `PARAM.pbp` SFO `TITLE` (7 XMB titles). (`Scene.csv` has 2,064–3,104 lines/issue of internal
-      choreography keywords, not player-facing prose.)
-    - **Pictures, themes and media:** 77 GIMs in `DLRESOURCE.edat` (11/issue: Bind Breaker character/hit/select art
-      carrying only the existing magazine logo that stays per D5; no new UI text panels), 7 `PARAM.pbp` XMB image sets
-      (`ICON0.PNG`, `PIC0.PNG` with Japanese issue descriptions, `PIC1.PNG` with issue badge + `©なのはA's PROJECT`),
-      7 `.ptf` custom theme files, 22 voiced Japanese PMF movies (`MOVIE*.edat`), and 119–135 `.ahx` voice clips/issue.
+  - **Addon translation complete (2026-12-31, D16):** translated all **281 player-facing text strings**
+    (`script/addons/NPJH*.json`: `clothes.csv` 28, `event.csv` 210, `text.ptf` 14, `text.txt` 22, `PARAM.pbp` SFO
+    `TITLE` 7; `Scene.csv` untouched) and redrew all **21 `PARAM.pbp` images** (`tools/addons_gfx.py` ->
+    `build/addons_gfx/<id>/{icon0,pic0,pic1}.png`, gitignored, keeping original logos per D5/D9). Added `addons.sha1`, `tools/addons.py`, `tools/addons_gfx.py`, `tools/addons_qa.py`,
+    `tests/test_addons.py`, and `docs/release/ADDONS_README.md`; verified `MAP.edat`'s 4-byte length prefix + gzip +
+    CRC-32/MPEG-2 trailer and per-entry hashes (`EBOOT.ELF` `0x4290c`/`0x50fb8..0x51040`), byte-identical rebuild of all
+    21 files, full 281-string round-trip, zero leftover Japanese, and libfont pixel-width checks via `tools/batches.py`.
+    Independent Codex review (`review_agent.py codex`): applied all Pass-1 fixes (35 entries) and passed Pass-2 story
+    review (`03_magazine_addons`: `ok`, 0 Critical/Important/Minor; `qa_gate.py check` 3/3 chapters ok). Verified in
+    PPSSPP (`tools/addons_qa.py` -> `work/qa/addons/`): Vinette Settings across all 7 issues (room, 2-line `with ...`
+    events, main/second outfits) + live 3D running clock, all 22 Movie captions, and all 7 Custom Themes + install,
+    complete, and overwrite prompts. Packaged and verified all **21 per-file xdelta3 patches**
+    (`release/Digital_Nanoha_Addons_EN_v1.0/` and `release/Digital_Nanoha_Addons_EN_v1.0.zip`, 1,374,334 bytes, sha1
+    `f1876a658f8005d06cb3ce4ec61e1c9e349aee35`) by re-applying every `.xdelta` to a fresh copy of the decrypted
+    originals and comparing bytes and hashes. Left in Japanese by scope/decision: the 22 PMF movies (`MOVIE*.edat`,
+    no subtitles), `.ahx` voice clips, 7 `.ptf` theme payload binaries, `Scene.csv` internal keywords, and original
+    Japanese logos on art/GIMs (D5, D9).
 - **Not reachable without external software:** PSP firmware UI and the sister game's append data remain outside this tour.
 - **Open bugs:** none in the build.
 - **Not checked:** keyboard input in the PPSSPP window (`tools/ppsspp/`), because the run is unattended. Whether the
-  voice clips play with text on screen.
+  voice clips play with text on screen. Real PSP / PS Vita (Adrenaline) hardware (PPSSPP only).
 - **Waiting on the user:** (none of these stops the work)
-  - The 7 downloaded magazine addons open cleanly and hold 281 player-facing Japanese strings, 7 `PARAM.pbp` XMB image
-    sets (`PIC0`/`PIC1`) and 22 voiced PMF movies (details above). Should we keep this patch scoped to the Catalog Binder
-    UMD only, or also patch the addon data later?
   - Some staff names are likely readings, not known ones (`docs/credits.md`). Do you know any of them?
-  - Real hardware check: `build/digital_nanoha_en.iso` has been tested in PPSSPP only (v2.0.2 / headless qa-4); please
-    boot on a real PSP or PS Vita (Adrenaline) before publishing if hardware is available.
+  - Real hardware check: `build/digital_nanoha_en.iso` and the 7 patched magazine issues have been tested in PPSSPP only
+    (v2.0.2 / headless qa-4); please verify on a real PSP or PS Vita (Adrenaline) before publishing if hardware is
+    available.

@@ -29,6 +29,7 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | シャマル | Shamal | | | Shamaru |
 | リインフォース | Reinforce | | | Rein Force |
 | クロノ・ハラオウン | Chrono Harlaown | | | Kurono, Haraoun |
+| ザフィーラ | Zafira | | | Zafīra |
 | レイジングハート | Raising Heart | | Nanoha's Device | |
 
 ## Places
@@ -43,7 +44,17 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | カタログバインダー | Catalog Binder | | this disc | Catalogue |
 | マガジンデータ | magazine data | | the issues sold as downloads | |
 | 準備号 | Preview | 27 bytes | "Digital Nanoha: Preview", the free issue before Issue 1 | |
-| 第一号 | Issue 1 | 27 bytes | .. 第六号 = Issue 6 | |
+| 第一号 | Issue 1 | 27 bytes | | |
+| 第二号 | Issue 2 | 27 bytes | | |
+| 第三号 | Issue 3 | 27 bytes | | |
+| 第四号 | Issue 4 | 27 bytes | | |
+| 第五号 | Issue 5 | 27 bytes | | |
+| 第六号 | Issue 6 | 27 bytes | | |
+| バリアジャケット | Barrier Jacket | | Nanoha/Fate combat outfit | |
+| 騎士甲冑 | Knight Armor | | Wolkenritter combat outfit | |
+| ヴォルケンリッター | Wolkenritter | | Hayate's knights | |
+| ウィッチクラフト | Witch Craft | | developer (`credits.tsv`: Witch Craft Co., Ltd.) | |
+| 電撃ONLINE | Dengeki Online | | gaming website | |
 | アペンドデータ | append data | | read by The Battle of Aces | |
 | なのヴィネ | Nanoha Vinette | | logo subtitle: NANOHA VINETTE CLOCK | Vignette |
 | ヴィネット | Vinette | | the game's own spelling on its art | Vignette |

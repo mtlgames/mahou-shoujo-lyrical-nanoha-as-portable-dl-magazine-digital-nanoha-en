@@ -16,7 +16,7 @@ helps most.
 | Menus, descriptions, settings, system and save messages | Translated, reviewed and verified in-game (196 strings; `・` joining downloaded Japanese addon names stays) |
 | Title copyright, menus, controls, help pages, character names and XMB pictures | Redrawn in English and verified in-game (original Japanese logos stay) |
 | Staff roll movie (`staff.pmf`, 19 cards) | Redrawn in English and verified in-game; some staff names are [likely readings](docs/credits.md) |
-| Separately distributed magazine addons (7 PlayStation Store issues) | Out of scope for this UMD patch; if installed on the Memory Stick, addon data stays Japanese while all Catalog Binder UI around it is English |
+| Separately distributed magazine addons (7 PlayStation Store issues) | Text (281 strings) and XMB `PARAM.pbp` pictures (21 PNGs) translated, reviewed, verified in PPSSPP and packaged as per-file xdelta3 patches (the 22 movies and voice clips stay Japanese) |
 
 ## Playing notes and known issues
 
@@ -24,9 +24,10 @@ helps most.
   `EBOOT.BIN`, no texture packs or cheats). Not yet tested on real PSP or PS Vita (Adrenaline) hardware.
 - **Cold boot only:** always cold-boot the patched ISO; do not load savestates created on the unpatched Japanese image.
 - **Downloaded magazine addons:** the 7 separate PlayStation Store addon packages (`NPJH00027`, `NPJH00032`–`NPJH00037`)
-  are not part of the Catalog Binder UMD, so their data (Vinette character/room/outfit/event names, movie captions,
-  custom theme names and descriptions) remains in Japanese when installed; every Catalog Binder menu, guide and prompt
-  around them is English.
+  have their own per-file xdelta3 patches (built via `tools/addons.py patch`) covering all 281 player-facing strings
+  (Vinette character/room/outfit/event names, movie captions, custom theme titles/descriptions, XMB titles) and all 21
+  `PARAM.pbp` images (`ICON0`/`PIC0`/`PIC1`). Players need their own already-decrypted copies of the issues; the 22
+  voiced PMF movies and voice clips stay Japanese, and real PSP hardware has not been tested.
 - **Original art and sister-game metadata:** original Japanese logos stay as artwork; `"BUDDIST FESTIVAL"` on the
   holiday banner is the original game's own English graphic; append-data save strings for *The Battle of Aces*
   (`ULJS00241`) are translated in the table but unreachable without that game.
