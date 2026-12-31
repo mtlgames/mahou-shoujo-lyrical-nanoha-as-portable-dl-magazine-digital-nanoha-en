@@ -1,0 +1,24 @@
+# Verified non-player-facing Japanese runs inside the decrypted EBOOT.ELF application string pool [0x128B44, 0x12A8D0).
+# Each entry names one exact run and its verified reason (docs/re/program.md, script/program.json, script/keep_jp.txt).
+0x128E42  elf_128e40: diagnostic log ("%sの読み込みに失敗\n"), callee 0x35878 returns 0 without displaying
+0x128E58  elf_128e54: diagnostic log ("NPDRMモジュールの読み込みに失敗\n", spaced-scan hit), callee 0x35878 returns 0
+0x128E59  elf_128e54: diagnostic log ("NPDRMモジュールの読み込みに失敗\n", first kana span), callee 0x35878 returns 0
+0x128E61  elf_128e54: diagnostic log ("NPDRMモジュールの読み込みに失敗\n", second kana span), callee 0x35878 returns 0
+0x129AE2  elf_129ad4: diagnostic log ("StartCheckSizeのやり直し\n"), callee 0x35878 returns 0
+0x129AFF  elf_129af4: diagnostic log ("StartDeleteのやり直し\n"), never shown to player
+0x129B17  elf_129b0c: diagnostic log ("StartCreateのやり直し\n"), never shown to player
+0x129B33  elf_129b24: diagnostic log ("StartDeleteThisのやり直し\n"), never shown to player
+0x12A480  elf_12a480: middle dot "・" kept per script/keep_jp.txt (joins two names read from downloaded Japanese addon data, code at 0x70f48)
+0x12A4FC  elf_12a4fc: diagnostic log ("メインボイス生成\n"), never shown to player
+0x12A510  elf_12a510: diagnostic log ("ドラマボイス0生成\n", first span), never shown to player
+0x12A51D  elf_12a510: diagnostic log ("ドラマボイス0生成\n", second span), never shown to player
+0x12A618  elf_12a618: diagnostic log ("ドラマボイス1生成\n", first span), never shown to player
+0x12A625  elf_12a618: diagnostic log ("ドラマボイス1生成\n", second span), never shown to player
+0x12A64C  elf_12a64c: diagnostic log ("メインキャラ衣装チェンジ\n"), never shown to player
+0x12A67C  elf_12a67c: diagnostic log ("サブキャラ衣装チェンジ\n"), never shown to player
+0x12A6C0  elf_12a6bc: diagnostic log ("シーン生成\n"), never shown to player
+0x12A6E8  elf_12a6e8: diagnostic log ("メインボイス番解放\n"), never shown to player
+0x12A6FC  elf_12a6fc: diagnostic log ("ドラマボイス%d番解放\n", first span), never shown to player
+0x12A70A  elf_12a6fc: diagnostic log ("ドラマボイス%d番解放\n", second span), never shown to player
+0x12A714  elf_12a714: diagnostic log ("ユニオン解放\n"), never shown to player
+0x12A728  elf_12a724: diagnostic log ("シーン解放\n"), never shown to player
