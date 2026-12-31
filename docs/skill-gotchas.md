@@ -30,3 +30,7 @@
   for `px` groups. The project must measure both Japanese and English itself.
 - platform-psp.md: on Windows, PPSSPPHeadless hangs (`debugger port never opened`) when `PSP/GAME/<id>` folders
   inside `--memstick` are NTFS directory junctions; use real directories instead.
+- emulator-qa.md §Visual QA: pass native-resolution `frames/` dirs to `ocr_jp.py` rather than whole contact sheets
+  (`--scale 2` on 2000 px sheets takes >5 min on CPU vs ~30 s on raw 480x272 frames).
+- platform-psp.md: when a tour dir holds a game-written `savedata/` copy (`ICON0.PNG`/`PIC1.PNG`), pass
+  `--exclude "*/savedata/*"` to `qa_gate.py init` alongside `"*/frames/*"` to avoid unreviewed-PNG warnings.

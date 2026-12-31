@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 8. QA in the emulator. Phases 0 through 7 passed on 2026-12-31.
+- **Phase:** 9. Release. Phases 0 through 8 passed on 2026-12-31.
 - **Done:**
   - Repo wired: check, pre-commit hook, `rom.sha1`, PPSSPP headless (qa-4) and window build (v2.0.2). Smoke route
     `tools/routes/boot.txt`: cold boot -> main menu.
@@ -41,10 +41,23 @@ Updated at the end of every session. Keep it to what the next session needs; his
     and zero leftover Japanese in built text. Rebuilt `build/digital_nanoha_en.iso` (142,682,112 bytes, sha1
     `21da7eb37c3307f21a913d04f1b7ea9b5d41e14d`); passed `tools/check.py` (28 tests + lint), `tools/staff.py check` and
     `emu.py --smoke` (2.7 s).
-- **Next (phase 8):** formal visual-QA tour in the emulator on `build/digital_nanoha_en.iso`, covering both the 19
-  disc-only scenes and the newly unlocked addon screens (`--memstick work/addons/memstick`), contact sheets / zoomed
-  box crops / redrawn graphics shots, `inkbox.py` on choices/centred boxes, `textcover.py`, and independent visual-QA
-  verdicts (`qa_gate.py check work/qa/manifest.tsv work/qa/verdicts`) via `claude:claude-sonnet-5-6`.
+  - Phase 8 complete: built `tools/tour.py` (14 cold-boot scenes -> 30 EN|JP paired contact sheets across disc-only
+    screens, all 7 addon screens with `work/addons/memstick`, live 19-card `staff.pmf` playback, XMB PNGs, and a full
+    dialog + live-RAM EBOOT string viewer), `docs/visual-qa-brief.md`, and `docs/text_unshown.tsv`. Ran 2-pass
+    independent visual QA (`vqa.py claude:claude-sonnet-5-6 --jp work/qa/tour_jp --passes 2`), fixed both round-1
+    findings (`utf16_038` rewrapped to eliminate the one-word last line `"footage!"`, and `addon_clock_vinette` extended
+    to open `○ Details`), rebuilt `build/digital_nanoha_en.iso` (142,682,112 bytes, sha1
+    `ec9e16b00da40df0ebbb4b41e8694736c822687b`), re-ran chapter 01 story review (`ok`, `docs/polish.md` fully ticked),
+    re-toured all 14 EN scenes on the rebuilt ISO and re-reviewed the 3 updated sheets (`30/30` current `ok`, `0`
+    issues, `0` stale, `qa_gate.py scope`: `0` scenes to re-tour). Passed `emu.py --smoke` (3.4 s), `tools/check.py`
+    (28 tests + lint), `textcover.py` (`194/197` shown via runtime `0x281F0` libfont hook + save SFO verification +
+    string viewer, `3` sister-game `ULJS00241` append-data rows waived in `docs/text_unshown.tsv`), `tools/tour.py
+    inkbox` (`11/11` centered choice/heading rects), `tools/tour.py freeze` (`4/4`), and `ocr_jp.py` across 109 raw
+    frames (`0` unexpected Japanese in UMD text or redrawn graphics).
+- **Next (phase 9):** build `tools/release.py` (from `$SKILL/assets/release.py`), take and commit the 4 project-page
+  screenshots in `docs/screenshots/`, run agent playtest on the release candidate (`docs/bugs.md`), finalize README
+  hashes/instructions, and produce the verified release zip (`xdelta3` patch + README only; never run `gh release
+  create`).
 - **Memory:** other jobs share this machine. `tools/staff.py build` failed twice when memory ran out. Run it alone.
   It takes about 3 minutes and only runs when the credits or its code change.
 - **Later:**
