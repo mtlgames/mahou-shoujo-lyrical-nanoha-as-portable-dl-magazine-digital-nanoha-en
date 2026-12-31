@@ -34,3 +34,5 @@
   (`--scale 2` on 2000 px sheets takes >5 min on CPU vs ~30 s on raw 480x272 frames).
 - platform-psp.md: when a tour dir holds a game-written `savedata/` copy (`ICON0.PNG`/`PIC1.PNG`), pass
   `--exclude "*/savedata/*"` to `qa_gate.py init` alongside `"*/frames/*"` to avoid unreviewed-PNG warnings.
+- pipeline.md §Release: `qa_gate.py scope` prints `0 scenes to re-tour` on stderr rather than stdout, so wrapper checks
+  must inspect `stdout + stderr`.

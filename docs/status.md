@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9. Release. Phases 0 through 8 passed on 2026-12-31.
+- **Phase:** 9. Release complete. Phases 0 through 9 passed on 2026-12-31.
 - **Done:**
   - Repo wired: check, pre-commit hook, `rom.sha1`, PPSSPP headless (qa-4) and window build (v2.0.2). Smoke route
     `tools/routes/boot.txt`: cold boot -> main menu.
@@ -54,10 +54,26 @@ Updated at the end of every session. Keep it to what the next session needs; his
     string viewer, `3` sister-game `ULJS00241` append-data rows waived in `docs/text_unshown.tsv`), `tools/tour.py
     inkbox` (`11/11` centered choice/heading rects), `tools/tour.py freeze` (`4/4`), and `ocr_jp.py` across 109 raw
     frames (`0` unexpected Japanese in UMD text or redrawn graphics).
-- **Next (phase 9):** build `tools/release.py` (from `$SKILL/assets/release.py`), take and commit the 4 project-page
-  screenshots in `docs/screenshots/`, run agent playtest on the release candidate (`docs/bugs.md`), finalize README
-  hashes/instructions, and produce the verified release zip (`xdelta3` patch + README only; never run `gh release
-  create`).
+  - Phase 9 complete: completed two full turn-by-turn agent playtest sessions on the release candidate
+    `build/digital_nanoha_en.iso` (sha1 `ec9e16b00da40df0ebbb4b41e8694736c822687b`): disc-only (`work/playtest/rc_disc`,
+    35 steps) and addon-enabled (`work/playtest/rc_addons`, 53 steps) covering save creation/decline, Title, all 5 Main
+    Menu modes, disc-only notices, Nanoha Vinette Clock (Title, Controls, Clock Settings, Vinette Settings, live 3D
+    Clock), Bind Breaker (vertical prompt, Title, Help 1/2 & 2/2, Character Select, Stage Select), Movies, Custom Themes
+    (including install dialog), and Staff Roll (`docs/bugs.md`: 0 bugs found; controls documented in
+    `docs/playtester-brief.md`). Committed 4 full-frame 480×272 project-page screenshots in `docs/screenshots/`
+    (`01-title.png`, `02-menu.png`, `03-clock-settings.png`, `04-controls.png`), updated `README.md` with full base ISO
+    hashes and status, added `docs/release/README.md`, `docs/jp_kept.txt`, `tools/release.py`, and
+    `tools/release_checks.py`. Ran `python -X utf8 tools/release.py --version 1.0 --force` (exit 0 in 35 s): build,
+    28 tests + lint, smoke (1.8 s), `jp_left` (0 unexpected Japanese; 21 verified diagnostic/keep_jp runs skipped),
+    `qa_gate` (30/30 visual QA + 2/2 story chapters ok, 0 stale, `qa_gate scope` clean), `page_shots` (4/4),
+    `textcover` (194/197 shown, 3 waived), `boxes` (0 problems), `polish` (`docs/polish.md` + `docs/bugs.md`),
+    `readme`, `debug_off`, `xdelta3` patch (`release/Digital_Nanoha_EN_v1.0.xdelta`, 13,004,685 bytes, sha1
+    `ca4d302258537ef6ba02514fa4f672bcf3c112a5`), re-apply byte-exact verification, `patchaudit.py` (`carries 12.3 MB`
+    across only the 8 intended files, `ok: no original data found in the patch`), and zip packaging
+    (`release/Digital_Nanoha_EN_v1.0.zip`, 13,008,717 bytes, sha1 `2f79cdd4d3274ff6b0b685251d25e77e69c9b3bc`, holding
+    only the `.xdelta` patch + filled `README.md`).
+- **Next:** ready for owner review, real-hardware PSP/Vita verification if available, and publishing (`gh release
+  create` is left to the owner).
 - **Memory:** other jobs share this machine. `tools/staff.py build` failed twice when memory ran out. Run it alone.
   It takes about 3 minutes and only runs when the credits or its code change.
 - **Later:**
@@ -94,3 +110,5 @@ Updated at the end of every session. Keep it to what the next session needs; his
     sets (`PIC0`/`PIC1`) and 22 voiced PMF movies (details above). Should we keep this patch scoped to the Catalog Binder
     UMD only, or also patch the addon data later?
   - Some staff names are likely readings, not known ones (`docs/credits.md`). Do you know any of them?
+  - Real hardware check: `build/digital_nanoha_en.iso` has been tested in PPSSPP only (v2.0.2 / headless qa-4); please
+    boot on a real PSP or PS Vita (Adrenaline) before publishing if hardware is available.
